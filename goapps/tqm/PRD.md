@@ -69,6 +69,7 @@ Alternatif yang ditolak:
 | K7 | Properti teknis benang (tenacity, elongation, twist, OPU, dst., legacy `MGT_SMA_ITEM_DETAIL`) **dihidupkan lagi** sebagai bagian item SAMPLE |
 | K8 | **Mulai kosong:** dokumen Oracle tidak dimigrasi. Hanya master data yang dibawa. Oracle tetap menjadi arsip read-only. Counter nomor tahun cut-over dimulai dari nomor terakhir Oracle + 1 supaya tidak bentrok |
 | K9 | Tombol **Ajukan Costing** hanya untuk **marketing yang mengisi feedback** item itu (role `TQM_SAMPLE_REQUESTER`, pengisi feedback = user yang menekan) |
+| K10 | (2026-11-20) Kode base color dan prioritas = **teks bebas**. Uang SAMPLE punya **mata uang per advice**, default **USD**; daftar mata uang dari Oracle `SELECT CURR_CODE, CURR_DECIMAL FROM MGTDAT.FM_CURRENCY` |
 
 ## 4. Alur target
 

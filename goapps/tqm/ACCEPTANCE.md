@@ -6,11 +6,11 @@ laporan/perintah, atau "diverifikasi bersama <siapa>"). Tidak ada SHA.
 ## G0 — Fondasi
 | # | Kriteria | Rujukan | Bukti | Tgl |
 |---|---|---|---|---|
-| 0.1 | TQ-01..TQ-07 ACCEPTED, akun Oracle tercatat, branch `feat/tqm` dari `main` di setiap repo | Q000 | TQ-01..07 ACCEPTED + akun Oracle MGTDAT, diverifikasi bersama pemilik proyek (branch belum) | 2026-11-19 |
-| 0.2 | Modul `tqmsample` terdaftar di finance, migrasi up/down/up OK, CI hijau | Q001 | | |
-| 0.3 | Proto `finance/v1/tqm_sample_*` lint + breaking hijau, kode gen ada di backend & frontend | Q002 | | |
-| 0.4 | Role/menu/permission TQM Sample tampil sesuai role | Q003 | | |
-| 0.5 | Master customer finance tersinkron dari Oracle, MANUAL tidak tertimpa | Q004 | | |
+| 0.1 | TQ-01..TQ-07 ACCEPTED, akun Oracle tercatat, branch `feat/tqm` dari `main` di setiap repo | Q000 | TQ-01..07 ACCEPTED + akun Oracle MGTDAT, diverifikasi bersama pemilik proyek. Branch `feat/tqm` dibuat lokal di backend/frontend/proto (**belum di-push**) | 2026-11-19 |
+| 0.2 | Modul `tqmsample` terdaftar di finance, migrasi up/down/up OK, CI hijau | Q001 | Q001: `TqmSampleMasterService` + `TqmSampleRequestService` terdaftar, health SERVING (`TestTqmSampleHealth`); migrasi finance 000612 `tqm_sample_doc_counter` up/down/up (integration test + DB scratch); `make test` finance hijau lokal. **CI belum** (branch belum di-push) | 2026-11-20 |
+| 0.3 | Proto `finance/v1/tqm_sample_*` lint + breaking hijau, kode gen ada di backend & frontend | Q002 | Q002: `buf lint` + `make breaking` (vs GitHub main) hijau; gen Go di `goapps-backend/gen/finance/v1/tqm_sample_*`, TS di `goapps-frontend/src/types/generated/finance/v1/tqm_sample_*` | 2026-11-20 |
+| 0.4 | Role/menu/permission TQM Sample tampil sesuai role | Q003 | Q003: integration test `TestTqmSample102` (`MenuRepository.GetTreeForUser`): user `TQM_SAMPLE_REQUESTER` mendapat TQM → Sample → {Master, Permintaan}, user tanpa role tidak dapat menu; `request.approve` hanya APPROVER + SUPER_ADMIN. Belum dicek di browser | 2026-11-20 |
+| 0.5 | Master customer finance tersinkron dari Oracle, MANUAL tidak tertimpa | Q004 | Q004: sync dari Oracle MGTDAT (koneksi `oracle:` BI ETL) ke DB scratch: aktif 1389 = Oracle 1389, total 1999 = 1999, sync kedua 0 insert/0 update; test `DoesNotOverwriteManual`, `FrozenDeactivates`, `Idempotent` hijau; migrasi 000613 + IAM 000103 up/down/up | 2026-11-20 |
 
 ## G1 — Master data & Development Request
 | # | Kriteria | Rujukan | Bukti | Tgl |

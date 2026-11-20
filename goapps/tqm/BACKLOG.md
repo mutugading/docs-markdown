@@ -23,3 +23,12 @@
 - (Q041 dihapus: TQM ikut deploy finance, tidak ada infra baru. TQ-01.)
 - Q042 Seed counter nomor dari Oracle (nomor terakhir per jenis tahun berjalan) + runbook cut-over.
 - Q043 UAT bersama TQM, MKT, MB, dan Head of TQM, lalu go-live. Oracle TQM/TQM RND dibuat read-only.
+
+## Temuan review fase 0 (2026-11-20, belum dijadwalkan)
+- Q012: clamp `page_size` di ListTqmSampleRequests (pagination `common.v1` tanpa batas atas).
+- Q012/Q013: test peta permission hanya cek prefix `finance.tqmsample.`; tambahkan cek action per method.
+- Rute HTTP `/api/v1/finance/tqm-sample/*` belum didaftarkan di `gateway.go` (BFF pakai gRPC, tidak memblokir).
+- `customer_code` di proto TQM max 30, CPR 50: samakan saat Q012.
+- Test IAM 000102 memakai env `TQM_TEST_ADMIN_DSN` dan skip di CI; pindahkan ke harness standar.
+- Migrasi down 612 menghapus counter yang di-seed Oracle (Q042): catat di runbook cut-over.
+- Di luar TQM: migrasi IAM 000089 (shade) down gagal karena urutan FK yang sama (hapus menu sebelum permission). Perbaikan kecil terpisah di `main`.
