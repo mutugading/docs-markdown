@@ -16,9 +16,9 @@ laporan/perintah, atau "diverifikasi bersama <siapa>"). Tidak ada SHA.
 | # | Kriteria | Rujukan | Bukti | Tgl |
 |---|---|---|---|---|
 | 1.1 | Master data terisi dari Oracle (jumlah = Oracle), pemetaan lookup disetujui TQM | Q010, Q011 | | |
-| 1.2 | Penomoran unik di bawah beban konkuren, format sesuai K5 | Q012 | | |
-| 1.3 | State machine teruji per role, revise menyimpan snapshot, link COLOR→SAMPLE tervalidasi | Q012 | | |
-| 1.4 | Approve/reject hanya oleh Head of TQM | Q013 | | |
+| 1.2 | Penomoran unik di bawah beban konkuren, format sesuai K5 | Q012 | Q012: `TestTqmSampleNumbering_Concurrent` (50 submit paralel → `MGT-PD-001…025/2026` + `SMA-001…025/2026`, tanpa celah/duplikat; submit gagal setelah `NextNo` tidak memakai nomor; 2026-12-31 23:30 UTC → `/2027`, `period_key=2027`); `TestFormatRequestNo`; UNIQUE `request_no` di migrasi 000615 (up/down/up testcontainer + DB scratch) | 2026-11-26 |
+| 1.3 | State machine teruji per role, revise menyimpan snapshot, link COLOR→SAMPLE tervalidasi | Q012 | Q012: `TestTransition_Table` (semua aksi × status × 7 aktor); `TestTqmSampleTransition_Race` (approve vs reject paralel → tepat satu menang, terbukti gagal tanpa `FOR UPDATE`); `TestTqmSampleRevise_KeepsNumber` (snapshot rev 0 APPROVED, rev 1 DRAFT, approver kosong, nomor & counter tetap); `TestTqmSampleCreate_SourceRules` + `_Customer` + `TestTqmSampleList_Visibility`. Approve diuji lewat domain (RPC di Q013) | 2026-11-26 |
+| 1.4 | Approve/reject hanya oleh Head of TQM | Q013 | Q013: `TestTqmSampleApprove`, `TestTqmSampleReject` (alasan kosong → 400), `TestTqmSampleApproveReviseApproveAgain` (kunci idempotensi `…:0` dan `…:1`), `TestTqmSampleApproveOwnRequestForbidden` (pemilik tidak bisa approve → 403), `TestTqmSampleApproveNeedsPermission` (tanpa `request.approve` → PermissionDenied), `TestTqmSampleNotifierErrorDoesNotFailRPC`; notifier `TestTqmSampleNotifier_*`; `TestTqmSample102` lewat TEST_DB_* standar | 2026-11-26 |
 | 1.5 | Demo alur fase 1 di browser disetujui user/TQM | Q014, Q015 | | |
 
 ## G2 — Lab trial, pengiriman, cetak
