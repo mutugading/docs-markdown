@@ -54,6 +54,9 @@ Approve/Reject hanya boleh untuk user ber-role `TQM_SAMPLE_APPROVER` (Head of TQ
 Yang ditolak: IAM workflow. Client workflow CPR (`iamclient/workflow_client.go`) masih stub no-op, jadi tidak ada
 pola yang bisa ditiru, dan satu level approval tidak butuh engine workflow. Kalau nanti butuh multi-level,
 buat TQ baru.
+Approver tidak boleh approve/reject request miliknya sendiri (pemisahan tugas). **Pengecualian (owner,
+2026-12-01): `SUPER_ADMIN` boleh approve/reject request miliknya sendiri, termasuk di production.**
+Diputuskan sengaja, bukan bug. Kode: `domain/tqmsample/transition.go`, cermin di frontend `request-actions.ts`.
 
 ### TQ-05 Customer dari salinan master customer di finance; shade sebagai teks
 Status: ACCEPTED

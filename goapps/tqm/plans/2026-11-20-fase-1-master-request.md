@@ -25,7 +25,7 @@
 - No CPR table changes, no ppc calls, no new service or infra.
 
 ## Decisions taken in this plan (flip any before execution)
-1. **Self-approval is forbidden.** An APPROVER cannot approve or reject a request they own. Separation of duties; the legacy system let anyone approve (L4).
+1. **Self-approval is forbidden.** An APPROVER cannot approve or reject a request they own. Separation of duties; the legacy system let anyone approve (L4). **Amended (owner, 2026-12-01):** `SUPER_ADMIN` is exempt and may approve/reject own requests, in production too (see DECISIONS TQ-04).
 2. **Visibility (owner, 2026-11-20):** every user with `finance.tqmsample.request.view` sees **all** requests, requester included. There is no row-level read filter. Writes still follow the transition table: a requester acts only on own requests, and an officer acts on all.
 3. **Lookup-backed detail fields are validated** against active lookup values when non-empty (sample_form, polymer, luster, cross_section, fastness, end_use, matching, light_source, send_reason, currency). `priority` and base color code stay free text (K10).
 4. **`total_invoice` is server-computed** as Σ(qty × price), rounded to the currency's `decimal_places`. Client input is ignored. Check against a legacy Sample Advice printout during UAT.
@@ -124,7 +124,7 @@
 - `tqm_sample_advice_item`: `item_id BIGSERIAL`, `request_id FK ON DELETE CASCADE`, `line_no`, item fields, `qty/price/net_weight_kg NUMERIC(18,6)`, the 16 K7 property columns `VARCHAR(50)`, `UNIQUE(request_id, line_no)`.
 - `tqm_sample_request_history`: `history_id`, `request_id`, `action VARCHAR(20)`, `from_status`, `to_status`, `revision`, `actor_user_id`, `actor_name`, `note`, `snapshot JSONB NULL`, `created_at`. Index `(request_id, created_at)`.
 
-**Transition table** (`func Transition(a Action, from Status, actor Actor, ownerUserID string) (Status, error)`, pure, no I/O). `actor.IsSuperAdmin` passes every role check but **not** the self-approval rule.
+**Transition table** (`func Transition(a Action, from Status, actor Actor, ownerUserID string) (Status, error)`, pure, no I/O). `actor.IsSuperAdmin` passes every role check and, since the 2026-12-01 amendment to Decision 1, also the self-approval rule.
 
 | Action | From | To | Allowed actor |
 |---|---|---|---|
