@@ -15,8 +15,8 @@ Weekly budget the Import team sends Finance, for every BL whose **ETA** falls in
 - Est. Budget = Duty + Freight + THC, in rupiah. No supplier invoice value, no local charges.
 - Freight/THC rate: ERP tax rate (`mgtdat.fm_exchange_rate`, type `T`) covering the ETA,
   else `ship_kurs_pajak`. No rate found → that cell and Est. Budget stay empty (never a silent 0),
-  and the subtotal leaves that BL out — fix the rate, rerun.
-- Rows: FCL, LCL, BY AIR (courier counts as air), sorted by ETA; a subtotal per group, TOTAL last.
+  and the TOTAL leaves that BL out — fix the rate, rerun.
+- Rows: FCL, LCL, BY AIR (courier counts as air), sorted by ETA; no subtotal per group, one TOTAL last.
 
 ## Query
 
@@ -87,7 +87,6 @@ priced AS (
 )
 SELECT CASE WHEN GROUPING(grp_name) = 1 THEN NULL ELSE grp_name END AS "Group",
        CASE WHEN GROUPING(grp_name) = 1 THEN 'TOTAL'
-            WHEN GROUPING(sif_sys_id) = 1 THEN 'SUBTOTAL ' || grp_name
             ELSE sif_supplier_name END                                AS "Supplier",
        eta                                                            AS "ETA",
        container                                                      AS "Container",
@@ -97,7 +96,8 @@ SELECT CASE WHEN GROUPING(grp_name) = 1 THEN NULL ELSE grp_name END AS "Group",
        ROUND(SUM(thc_idr), 2)                                         AS "THC",
        ROUND(SUM(duty_idr + freight_idr + thc_idr), 2)                AS "Est. Budget"
   FROM priced
- GROUP BY ROLLUP ((grp_sort, grp_name),
-                  (sif_sys_id, sif_supplier_name, eta, container, sif_bl_no))
- ORDER BY grp_sort NULLS LAST, GROUPING(sif_sys_id), eta, sif_supplier_name
+ -- one composite set: a row per BL plus the grand TOTAL, no per-group subtotal
+ GROUP BY ROLLUP ((grp_sort, grp_name,
+                   sif_sys_id, sif_supplier_name, eta, container, sif_bl_no))
+ ORDER BY grp_sort NULLS LAST, eta, sif_supplier_name
 ```
