@@ -12,6 +12,7 @@ feedback customer Approved bisa langsung diajukan ke Cost Product Request (finan
 ## Berkas
 | Berkas | Isi |
 |---|---|
+| `USER-GUIDE.md` | panduan pengguna akhir (fitur yang sudah rilis) |
 | `HANDOVER.html` | ringkasan untuk tim (kondisi lama, desain target, keputusan, rencana) |
 | `PRD.md` | kebutuhan bisnis; keputusan user K1–K9 ada di §3a |
 | `LEGACY-MAP.md` | peta form, tabel, dan alur Oracle, plus angka production |
