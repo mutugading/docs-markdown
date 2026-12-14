@@ -1,0 +1,972 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "openapi-xray-upload",
+    "description" : "Web Services for Barang Kiriman Service",
+    "termsOfService" : "http://swagger.io/terms/",
+    "contact" : {
+      "name" : "API Support",
+      "url" : "http://www.swagger.io/support",
+      "email" : "support@swagger.io"
+    },
+    "license" : {
+      "name" : "Apache 2.0",
+      "url" : "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version" : "1.0"
+  },
+  "servers" : [ {
+    "url" : "https://apis-gw.beacukai.go.id/v1/openapi-xray-upload"
+  } ],
+  "paths" : {
+    "/files/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "Session" ],
+        "summary" : "Get list of uploaded files",
+        "description" : "Returns list of files uploaded for a given transaction ID",
+        "operationId" : "GET",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Transaction ID",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.ListFileResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"SWlkjfY\",\"kodeCaraAngkut\":1766544855,\"kodeKantor\":\"In\",\"kodeTps\":\"aoHCppLJEpKXVB\",\"nomorAwb\":\"SdRq\",\"nomorKontainer\":\"\",\"statusProses\":{\"kode\":1945744956,\"label\":\"SIMfdIBLoOg\",\"nama\":\"HowcotHavQDB\"},\"totalFilesUploaded\":944672268,\"uploadedFiles\":[{\"fileName\":\"ykbxbmvAnRIfkO\",\"fileSize\":1015270159}]}"
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "post" : {
+        "tags" : [ "Upload" ],
+        "summary" : "Upload files to existing session",
+        "description" : "Streams files to SAG for an already initiated transaction",
+        "parameters" : [ {
+          "name" : "kodeTipeDokumen",
+          "in" : "query",
+          "description" : "Array of document type codes",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Transaction ID",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "files" : {
+                    "type" : "array",
+                    "description" : "Files to upload",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "{\"files\":[{}]}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.UploadResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"tYbhygJAlcNpiv\",\"jumlahBerkasDitambahkan\":614594058,\"kodeCaraAngkut\":91218906,\"kodeKantor\":\"NUbILMmh\",\"kodeTps\":\"HEI\",\"nomorAwb\":\"\",\"nomorKontainer\":\"mT\",\"statusProses\":{\"kode\":1254349798,\"label\":\"KAxnASmOTDpl\",\"nama\":\"CpVujQvjNftSnb\"},\"uploadedFiles\":[{\"fileName\":\"\",\"fileSize\":2094586157}]}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          },
+          "502" : {
+            "description" : "Bad Gateway",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/finalize/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Session" ],
+        "summary" : "Finalize X-Ray Upload Session",
+        "description" : "Finalizes the session and triggers further processing/notifications",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Transaction ID",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FinalizeResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"IWD\",\"kodeCaraAngkut\":1552829502,\"message\":\"vgEe\",\"nomorAwb\":\"\",\"nomorKontainer\":\"yeGPKPoUq\",\"statusProses\":{\"kode\":1405887894,\"label\":\"gvMW\",\"nama\":\"qtoyYdTK\"},\"totalFilesUploaded\":1352190712,\"uploadedFiles\":[{\"fileName\":\"AopmlJtLhc\",\"fileSize\":1857252246}]}"
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/initiate/kargo" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Session" ],
+        "summary" : "Initiate Kargo Udara X-Ray Upload Session",
+        "description" : "Starts a new upload session for kargo udara (AWB). Validates against referensi.tr_gudang_tps.",
+        "operationId" : "POST",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeTipeDokumen",
+          "in" : "query",
+          "description" : "Array of document type codes",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "files" : {
+                    "type" : "array",
+                    "description" : "Files to upload",
+                    "readOnly" : false
+                  },
+                  "metadata" : {
+                    "type" : "string",
+                    "description" : "JSON metadata",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "{\"files\":[{}],\"metadata\":\"\"}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.InitiateResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"EPvTsVMIY\",\"kodeCaraAngkut\":927387175,\"message\":\"dQxsw\",\"nomorAwb\":\"sky\",\"nomorKontainer\":\"XqmT\",\"statusProses\":{\"kode\":1993131917,\"label\":\"kbGxm\",\"nama\":\"nKWM\"},\"totalFilesUploaded\":1241082450,\"uploadedFiles\":[{\"fileName\":\"ONGWVqqlGJl\",\"fileSize\":2040619443}]}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/initiate/kontainer" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Session" ],
+        "summary" : "Initiate Container X-Ray Upload Session",
+        "description" : "Starts a new upload session for container/kargo laut. Validates against referensi.tr_gudang_tps.",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeTipeDokumen",
+          "in" : "query",
+          "description" : "Array of document type codes",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "files" : {
+                    "type" : "array",
+                    "description" : "Files to upload",
+                    "readOnly" : false
+                  },
+                  "metadata" : {
+                    "type" : "string",
+                    "description" : "JSON metadata",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "{\"files\":[{}],\"metadata\":\"eRg\"}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.InitiateResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"o\",\"kodeCaraAngkut\":1358060856,\"message\":\"iDotjLHESsNoE\",\"nomorAwb\":\"iCo\",\"nomorKontainer\":\"MdKPIMplrOSi\",\"statusProses\":{\"kode\":2136118890,\"label\":\"QLJJSKBup\",\"nama\":\"uegPyLMDDqS\"},\"totalFilesUploaded\":1629212613,\"uploadedFiles\":[{\"fileName\":\"jnmfilJeHvgDCq\",\"fileSize\":1039981257}]}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/permintaan-upload/{id}/tolak" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Permohonan" ],
+        "summary" : "Tolak permohonan upload",
+        "description" : "TPS menolak permohonan upload citra dari petugas BC dengan alasan. Permohonan berstatus DITOLAK tidak dapat lagi dipakai untuk initiate.",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "idTransaksiPermohonan (UUID)",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/internal_permohonan_controller.TolakPermohonanRequest"
+              },
+              "example" : "{\"alasan\":\"sTAlcmlPIMSrI\"}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/retry/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Session" ],
+        "summary" : "Retry X-Ray Upload Session",
+        "description" : "Retries the finalization/notification process for a session",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "Transaction ID",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FinalizeResponse"
+                },
+                "example" : "{\"idTransaksiXray\":\"\",\"kodeCaraAngkut\":1911364913,\"message\":\"I\",\"nomorAwb\":\"BjvndtsMR\",\"nomorKontainer\":\"nrmRC\",\"statusProses\":{\"kode\":65149381,\"label\":\"nNGvpKnJeK\",\"nama\":\"kQsjaAlbHb\"},\"totalFilesUploaded\":1674618554,\"uploadedFiles\":[{\"fileName\":\"VPQvLB\",\"fileSize\":8685835}]}"
+              }
+            }
+          },
+          "500" : {
+            "description" : "Internal Server Error",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/webhook/log" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "Webhook" ],
+        "summary" : "List log pengiriman webhook TPS",
+        "description" : "Menampilkan daftar log pengiriman webhook milik TPS (berdasarkan NITKU token), dengan paginasi.",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "Nomor halaman (default 1)",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "description" : "Jumlah per halaman, maks 100 (default 20)",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/webhook/log/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "Webhook" ],
+        "summary" : "Detail log pengiriman webhook TPS",
+        "description" : "Menampilkan detail lengkap satu log webhook (payload & response), hanya untuk log milik TPS sendiri (ownership NITKU).",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "ID log webhook",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/webhook/register" : {
+      "summary" : "",
+      "description" : "",
+      "put" : {
+        "tags" : [ "Webhook" ],
+        "summary" : "Update registrasi webhook TPS",
+        "description" : "Mengubah urlWebhook, apiKey, atau flagAktif dari webhook yang telah terdaftar. Identitas TPS dari token (NITKU).",
+        "operationId" : "PUT",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.UpdateWebhookRequest"
+              },
+              "example" : "{\"apiKey\":\"aEsmnJy\",\"flagAktif\":false,\"urlWebhook\":\"tXolnj\"}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "404" : {
+            "description" : "Not Found",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "post" : {
+        "tags" : [ "Webhook" ],
+        "summary" : "Register webhook mandiri TPS",
+        "description" : "Mendaftarkan URL webhook untuk TPS. NITKU diverifikasi dari token SSO (claim `nitku`). Cukup sekali per (kodeKantor, kodeTps).",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.RegisterSelfRequest"
+              },
+              "example" : "{\"apiKey\":\"OkRufmmp\",\"kodeKantor\":\"ftBRHWJv\",\"kodeTps\":\"varu\",\"urlWebhook\":\"qYGABIbsqKgV\"}"
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "409" : {
+            "description" : "Conflict",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "internal_permohonan_controller.TolakPermohonanRequest" : {
+        "required" : [ "alasan" ],
+        "type" : "object",
+        "properties" : {
+          "alasan" : {
+            "type" : "string"
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.StatusResponse" : {
+        "type" : "object",
+        "properties" : {
+          "kode" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "nama" : {
+            "type" : "string"
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.UploadResponse" : {
+        "type" : "object",
+        "properties" : {
+          "idTransaksiXray" : {
+            "type" : "string"
+          },
+          "jumlahBerkasDitambahkan" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "kodeCaraAngkut" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "kodeKantor" : {
+            "type" : "string"
+          },
+          "kodeTps" : {
+            "type" : "string"
+          },
+          "nomorAwb" : {
+            "type" : "string"
+          },
+          "nomorKontainer" : {
+            "type" : "string"
+          },
+          "statusProses" : {
+            "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.StatusResponse"
+          },
+          "uploadedFiles" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FileSubmit"
+            }
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.FinalizeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "idTransaksiXray" : {
+            "type" : "string"
+          },
+          "kodeCaraAngkut" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "nomorAwb" : {
+            "type" : "string"
+          },
+          "nomorKontainer" : {
+            "type" : "string"
+          },
+          "statusProses" : {
+            "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.StatusResponse"
+          },
+          "totalFilesUploaded" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uploadedFiles" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FileSubmit"
+            }
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.ListFileResponse" : {
+        "type" : "object",
+        "properties" : {
+          "idTransaksiXray" : {
+            "type" : "string"
+          },
+          "kodeCaraAngkut" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "kodeKantor" : {
+            "type" : "string"
+          },
+          "kodeTps" : {
+            "type" : "string"
+          },
+          "nomorAwb" : {
+            "type" : "string"
+          },
+          "nomorKontainer" : {
+            "type" : "string"
+          },
+          "statusProses" : {
+            "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.StatusResponse"
+          },
+          "totalFilesUploaded" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uploadedFiles" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FileSubmit"
+            }
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.FileSubmit" : {
+        "type" : "object",
+        "properties" : {
+          "fileName" : {
+            "type" : "string"
+          },
+          "fileSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.UpdateWebhookRequest" : {
+        "type" : "object",
+        "properties" : {
+          "apiKey" : {
+            "type" : "string"
+          },
+          "flagAktif" : {
+            "type" : "boolean"
+          },
+          "urlWebhook" : {
+            "type" : "string"
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.RegisterSelfRequest" : {
+        "required" : [ "apiKey", "kodeKantor", "kodeTps", "urlWebhook" ],
+        "type" : "object",
+        "properties" : {
+          "apiKey" : {
+            "type" : "string"
+          },
+          "kodeKantor" : {
+            "type" : "string"
+          },
+          "kodeTps" : {
+            "type" : "string"
+          },
+          "urlWebhook" : {
+            "type" : "string"
+          }
+        }
+      },
+      "id_go_beacukai_xray_upload_internal_shared_dto.InitiateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "idTransaksiXray" : {
+            "type" : "string"
+          },
+          "kodeCaraAngkut" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "nomorAwb" : {
+            "type" : "string"
+          },
+          "nomorKontainer" : {
+            "type" : "string"
+          },
+          "statusProses" : {
+            "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.StatusResponse"
+          },
+          "totalFilesUploaded" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "uploadedFiles" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/id_go_beacukai_xray_upload_internal_shared_dto.FileSubmit"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "beacukai-api-key" : {
+        "type" : "apiKey",
+        "name" : "beacukai-api-key",
+        "in" : "header"
+      },
+      "OAUTH2" : {
+        "type" : "oauth2",
+        "flows" : { }
+      }
+    }
+  }
+}

@@ -1,0 +1,782 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "openapi-cukai",
+    "description" : "API CEISA 4.0 Host to Host Cukai (Versi 1.0)",
+    "license" : {
+      "name" : "For Internal Use Only",
+      "url" : "http://beacukai.go.id"
+    },
+    "version" : "1"
+  },
+  "externalDocs" : {
+    "description" : "Spring Boot Documentation",
+    "url" : "https://bit.ly/4cFhdZi"
+  },
+  "servers" : [ {
+    "url" : "https://apis-gw.beacukai.go.id/v1/openapi-cukai"
+  } ],
+  "tags" : [ ],
+  "paths" : {
+    "/h2h/gps" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Get all GPS Locations with filtering for H2H",
+        "description" : "",
+        "operationId" : "getAllGps",
+        "parameters" : [ {
+          "name" : "serialNumberDevice",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sortField",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sortOrder",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "idMesinHeader",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "posisi",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageDataResponseH2HGpsGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add new GPS Location via H2H",
+        "description" : "",
+        "operationId" : "addGps",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/H2HGpsCreateDto"
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseGpsPojo"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/gps/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Get GPS Location by ID for H2H",
+        "description" : "",
+        "operationId" : "getGpsById",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseGpsPojo"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Get all Mesin with filtering for H2H",
+        "description" : "",
+        "operationId" : "getAll_9",
+        "parameters" : [ {
+          "name" : "kodeTipeMesin",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "lokasi",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "sortField",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sortOrder",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeKondisi",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "kodeKantor",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "serialNumber",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "merekMesin",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeJenisMesin",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "kodeStatusKepemilikkan",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "nomorIdentifikasi",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "keterangan",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageDataResponseH2HMesinGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add a new Mesin via H2H (with image upload)",
+        "description" : "",
+        "operationId" : "addMesin",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "required" : [ "mesinJson" ],
+                "type" : "object",
+                "properties" : {
+                  "images" : {
+                    "type" : "array",
+                    "items" : {
+                      "type" : "string",
+                      "format" : "binary"
+                    }
+                  },
+                  "mesinJson" : {
+                    "$ref" : "#/components/schemas/H2HMesinApiDto"
+                  }
+                }
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HMesinResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/produksi" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Get all Produksi Mesin with filtering for H2H",
+        "description" : "",
+        "operationId" : "getAllProduksi_1",
+        "parameters" : [ {
+          "name" : "limit",
+          "in" : "query",
+          "description" : "Jumlah data per halaman",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "description" : "Nomor halaman yang ingin diambil",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "keterangan",
+          "in" : "query",
+          "description" : "Filter berdasarkan keterangan",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "idProduksi",
+          "in" : "query",
+          "description" : "filter berdasarkan nomor identitas unik yang dikirim oleh user",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sortField",
+          "in" : "query",
+          "description" : "Field untuk pengurutan data",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sortOrder",
+          "in" : "query",
+          "description" : "Urutan pengurutan (ASC atau DESC)",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "idMerek",
+          "in" : "query",
+          "description" : "Filter berdasarkan ID merek rokok",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageDataResponseH2HProduksiMesinGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/produksi/batang" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add a new Produksi Mesin per piece record via H2H",
+        "description" : "",
+        "operationId" : "addProduksiBatang",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/H2HProduksiMesinCreateDto"
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HProduksiMesinResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/produksi/batang/batch" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add new Produksi Mesin records in a batch via H2H",
+        "description" : "",
+        "operationId" : "addProduksiBatangBatch",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/H2HProduksiMesinCreateDto"
+                }
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HProduksiMesinBatchCreateResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/produksi/kemasan" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add a new Produksi Mesin per pack record via H2H",
+        "description" : "",
+        "operationId" : "addProduksiKemasan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/H2HProduksiMesinCreateDto"
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HProduksiMesinResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/produksi/kemasan/batch" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Add new Produksi Mesin records in a batch via H2H",
+        "description" : "",
+        "operationId" : "addProduksiKemasanBatch",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/H2HProduksiMesinCreateDto"
+                }
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HProduksiMesinBatchCreateResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/mesin/{id}" : {
+      "summary" : "",
+      "description" : "",
+      "put" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Update Mesin via H2H (with image upload)",
+        "description" : "",
+        "operationId" : "updateMesin",
+        "parameters" : [ {
+          "name" : "removePhotos",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "required" : [ "mesinJson" ],
+                "type" : "object",
+                "properties" : {
+                  "images" : {
+                    "type" : "array",
+                    "items" : {
+                      "type" : "string",
+                      "format" : "binary"
+                    }
+                  },
+                  "mesinJson" : {
+                    "$ref" : "#/components/schemas/H2HMesinApiDto"
+                  }
+                }
+              },
+              "example" : null
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseH2HMesinResponseDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "delete" : {
+        "tags" : [ "H2H Controller" ],
+        "summary" : "Delete Mesin via H2H (soft delete)",
+        "description" : "",
+        "operationId" : "deleteMesin",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseVoid"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/referensi/jenis-mesin" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Referensi Controller" ],
+        "summary" : "Get list of Jenis Mesin for H2H",
+        "description" : "",
+        "operationId" : "getJenisMesin_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseListReferensiGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/referensi/kondisi" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Referensi Controller" ],
+        "summary" : "Get list of Kondisi for H2H",
+        "description" : "",
+        "operationId" : "getKondisi",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseListReferensiGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/referensi/status-kepemilikan" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Referensi Controller" ],
+        "summary" : "Get list of Status Kepemilikan for H2H",
+        "description" : "",
+        "operationId" : "getStatusKepemilikan",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseListReferensiGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/h2h/referensi/tipe-mesin" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "H2H Referensi Controller" ],
+        "summary" : "Get list of Tipe Mesin for H2H",
+        "description" : "",
+        "operationId" : "getTipeMesin_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DataResponseListReferensiGetDto"
+                },
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    }
+  },
+  "components" : {
+    "securitySchemes" : {
+      "beacukai-api-key" : {
+        "type" : "apiKey",
+        "name" : "beacukai-api-key",
+        "in" : "header"
+      },
+      "OAUTH2" : {
+        "type" : "oauth2",
+        "flows" : { }
+      }
+    }
+  }
+}

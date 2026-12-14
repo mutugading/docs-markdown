@@ -1,0 +1,1096 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "openapi-manifes",
+    "description" : "API CEISA 4.0 Host to Host Manifes (Versi 1.0)",
+    "termsOfService" : "urn:tos",
+    "license" : {
+      "name" : "Apache 2.0",
+      "url" : "http://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version" : "1"
+  },
+  "servers" : [ {
+    "url" : "https://apis-gw.beacukai.go.id/v1/openapi-manifes"
+  } ],
+  "paths" : {
+    "/error" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingGET",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "put" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingPUT",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "post" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingPOST",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "delete" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingDELETE",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "204" : {
+            "description" : "No Content"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "head" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingHEAD",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "204" : {
+            "description" : "No Content"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "patch" : {
+        "tags" : [ "basic-error-controller" ],
+        "summary" : "errorHtml",
+        "description" : "",
+        "operationId" : "errorHtmlUsingPATCH",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ModelAndView"
+                },
+                "example" : null
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "204" : {
+            "description" : "No Content"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/inward" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint untuk mendapatkan data pos manifes inward yang dapat digunakan dalam pengisian data di dokumen pabean",
+        "operationId" : "Pos Manifes Inward",
+        "parameters" : [ {
+          "name" : "kodeKantor",
+          "in" : "query",
+          "description" : "Kode Kantor Bea Cukai tempat daftar manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorBl",
+          "in" : "query",
+          "description" : "Nomor HBL",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "tanggalBl",
+          "in" : "query",
+          "description" : "Tanggal HBL",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "title" : "Generated schema for Root",
+                  "required" : [ "data", "message", "status" ],
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "type" : "string"
+                    },
+                    "data" : {
+                      "type" : "array",
+                      "items" : {
+                        "required" : [ "houseBL", "jenisProses", "kodeKantor", "nomorDaftar", "nomorVoyage", "tanggalDaftar" ],
+                        "type" : "object",
+                        "properties" : {
+                          "kodeKantor" : {
+                            "type" : "string"
+                          },
+                          "jenisProses" : {
+                            "type" : "string"
+                          },
+                          "nomorDaftar" : {
+                            "type" : "string"
+                          },
+                          "nomorVoyage" : {
+                            "type" : "string"
+                          },
+                          "tanggalDaftar" : {
+                            "type" : "string"
+                          },
+                          "houseBL" : {
+                            "required" : [ "berat", "dimensi", "dokumen", "jenisKemasan", "jumlahKemasan", "jumlahPetikemas", "marking", "motherVessel", "nomorHouseBL", "nomorPos", "notify", "pelabuhanAkhir", "pelabuhanAsal", "pelabuhanBongkar", "pelabuhanTransit", "penerima", "pengirim", "petikemas", "tanggalHouseBL" ],
+                            "type" : "object",
+                            "properties" : {
+                              "nomorHouseBL" : {
+                                "type" : "string"
+                              },
+                              "nomorPos" : {
+                                "type" : "string"
+                              },
+                              "marking" : {
+                                "type" : "string"
+                              },
+                              "jenisKemasan" : {
+                                "type" : "string"
+                              },
+                              "motherVessel" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanAkhir" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanAsal" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanBongkar" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanTransit" : {
+                                "type" : "string"
+                              },
+                              "berat" : {
+                                "type" : "number"
+                              },
+                              "dimensi" : {
+                                "type" : "number"
+                              },
+                              "jumlahKemasan" : {
+                                "type" : "number"
+                              },
+                              "jumlahPetikemas" : {
+                                "type" : "number"
+                              },
+                              "pengirim" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "penerima" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "notify" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "petikemas" : {
+                                "type" : "array",
+                                "items" : {
+                                  "required" : [ "jenis", "jenisMuat", "nomor", "tipe", "ukuran" ],
+                                  "type" : "object",
+                                  "properties" : {
+                                    "nomor" : {
+                                      "type" : "string"
+                                    },
+                                    "tipe" : {
+                                      "type" : "string"
+                                    },
+                                    "jenis" : {
+                                      "type" : "string"
+                                    },
+                                    "ukuran" : {
+                                      "type" : "string"
+                                    },
+                                    "jenisMuat" : {
+                                      "type" : "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "dokumen" : {
+                                "type" : "array",
+                                "items" : {
+                                  "required" : [ "kodeDokumen", "kodeKantor", "nomorDokumen", "seriDokumen", "tanggalDokumen" ],
+                                  "type" : "object",
+                                  "properties" : {
+                                    "kodeKantor" : {
+                                      "type" : "string"
+                                    },
+                                    "kodeDokumen" : {
+                                      "type" : "string"
+                                    },
+                                    "nomorDokumen" : {
+                                      "type" : "string"
+                                    },
+                                    "seriDokumen" : { },
+                                    "tanggalDokumen" : {
+                                      "type" : "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "tanggalHouseBL" : {
+                                "type" : "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example" : "{\"status\":\"xTOJnKHdORVx\",\"message\":\"CuxrTdCLL\",\"data\":[{\"kodeKantor\":\"KGxhILTqnSF\",\"jenisProses\":\"BtjBYdf\",\"nomorDaftar\":\"owLRj\",\"nomorVoyage\":\"hQImYxOEusj\",\"tanggalDaftar\":\"GIwdvVpagmWBG\",\"houseBL\":{\"nomorHouseBL\":\"PLrPFINMmY\",\"nomorPos\":\"O\",\"marking\":\"uHli\",\"jenisKemasan\":\"aJtHfs\",\"motherVessel\":\"rnRfNITbB\",\"pelabuhanAkhir\":\"AMBCtXKO\",\"pelabuhanAsal\":\"nI\",\"pelabuhanBongkar\":\"NpSlVR\",\"pelabuhanTransit\":\"rY\",\"berat\":4.803721446149473E8,\"dimensi\":7.567030884098022E8,\"jumlahKemasan\":5.625837751438814E8,\"jumlahPetikemas\":1.2956421674261444E9,\"pengirim\":{\"npwp\":\"LklLorkhRQLsDH\",\"nama\":\"djyEf\",\"alamat\":\"cxigepggGonhG\"},\"penerima\":{\"npwp\":\"ItDDX\",\"nama\":\"Q\",\"alamat\":\"\"},\"notify\":{\"npwp\":\"nxOIioVRAeOlgE\",\"nama\":\"u\",\"alamat\":\"hQFBPqwShJm\"},\"petikemas\":[{\"nomor\":\"QxCgsqNkuxT\",\"tipe\":\"HiUj\",\"jenis\":\"xhJ\",\"ukuran\":\"EDjEePANf\",\"jenisMuat\":\"u\"}],\"dokumen\":[{\"kodeKantor\":\"XDKldGKhVGDwQS\",\"kodeDokumen\":\"jh\",\"nomorDokumen\":\"YPQm\",\"seriDokumen\":{},\"tanggalDokumen\":\"AlDyTvCeTCIey\"}],\"tanggalHouseBL\":\"HofHgelbgrcQ\"}}]}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/bc11" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint untuk mendapatkan data nomor BC 1.1, tanggal BC 1.1, dan Pos Manifes atas Manifes NVOCC yang sudah rekon",
+        "operationId" : "Data Manifes Rekon",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "\t\nNomor Aju Manifes NVOCC yang statusnya sudah rekon",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/cek-lengkap" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "main-controller" ],
+        "summary" : "Cek kelengkapan NVOCC",
+        "description" : "Endpoint untuk mengecek kelengkapan NVOCC. Status akan berubah menjadi \"Ready\" jika sukses",
+        "operationId" : "Validasi Manifes",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "Nomor Aju Dokumen Manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/draft" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "main-controller" ],
+        "summary" : "Drafting NVOCC ke Ceisa 4.0",
+        "description" : "Endpoint digunakan untuk melakukan drafting dokumen Manifes Pengangkut sebagai NVOCC ke Ceisa 4.0",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/JsonNvocc"
+              },
+              "example" : "{\n    \"kodeKantor\": \"009000\",\n    \"jenisManifes\": \"11\",\n    \"idPerusahaan\":\"0123456789012345\",\n    \"namaPerusahaan\":\"PT NVOCC\",\n    \"alamatPerusahaan\":\"ALAMAT PERUSAHAAN NVOCC\",\n    \"nomorAju\": \"01234567890120210416000333\",\n    \"nomorVoyage\": \"V001\",\n    \"tanggalBerangkat\": \"2025-01-01 08:00:00\",\n    \"tanggalTiba\": \"2025-01-02 14:30:00\",\n    \"modePengangkut\": \"Laut\",\n    \"namaSaranaPengangkut\": \"MV KAPAL\",\n    \"imoNumber\": \"IMO123456\",\n    \"kodeNegara\": \"PA\",\n    \"asalData\": \"S\",\n    \"flwaktuTempuh\": \"24\",\n    \"dataKelompokPos\": [\n      {\n        \"kodeKelompokPos\": \"01\",\n        \"jumlah\": 1\n      }\n    ],\n    \"lampirans\": [],\n    \"masterBls\":[{\n        \"kelompokPos\": \"01\",\n        \"masterBl\": \"MBL001\",\n        \"tanggalBl\": \"2025-01-01\",\n        \"jumlahPos\": 2\n    }],\n    \"dataBls\": [\n      {\n        \"kodeKelompokPos\": \"01\",\n        \"nomorPos\": \"000100000000\",\n        \"nomorBl\": \"MBL001\",\n        \"tanggalBl\": \"2025-01-01\",\n        \"nomorHostBl\": \"HBL001\",\n        \"tanggalHostBl\": \"2025-01-02\",\n        \"marking\": \"NO MARKING\",\n        \"npwpPengirim\": \"\",\n        \"namaPengirim\": \"NAMA SHIPPER\",\n        \"alamatPengirim\": \"ALAMAT SHIPPER\",\n        \"npwpPenerima\": \"0123456789123456\",\n        \"namaPenerima\": \"NAMA CONSIGNEE\",\n        \"alamatPenerima\": \"ALAMAT CONSIGNEE\",\n        \"npwpNotify\": \"\",\n        \"namaNotify\": \"SAME AS CONSIGNEE\",\n        \"alamatNotify\": \"SAME AS CONSIGNEE\",\n        \"berat\": 200.00,\n        \"dimensi\": 25.50,\n        \"jumlahContainer\": 1,\n        \"jenisKemasan\": \"CT\",\n        \"jumlahKemasan\": 5,\n        \"motherVessel\": \"MOTHER VESSEL\",\n        \"kodePelabuhanAsal\": \"CNSHZ\",\n        \"kodePelabuhanBongkar\": \"IDPTO\",\n        \"kodePelabuhanTransit\": \"CNSHZ\",\n        \"kodePelabuhanAkhir\": \"IDPTO\",\n        \"jumlahContainerTertinggal\": 0,\n        \"jumlahKemasanTertinggal\": 0,\n        \"jumlahKemasanTerangkut\": 5,\n        \"flagKonsolidasi\": \"N\",\n        \"flagParsial\": \"N\",\n        \"flagPartof\": \"N\",\n        \"blHs\": [\n          {\n            \"seriHs\": 1,\n            \"kodeHs\": \"0101\",\n            \"uraianBarang\": \"Electronic Goods\"\n          }\n        ],\n        \"blPetikemasTerangkut\":[\n            {\n                \"seriContainer\": 1,\n                \"nomorContainer\": \"MSKU0000001\",\n                \"flB3\": \"\",\n                \"flTerangkut\": \"01\",\n                \"status\": \"\",\n                \"typeContainer\": \"1\",\n                \"ukuranContainer\": \"20\",\n                \"nomorSegel\": \"SEAL0101\",\n                \"nomorPolisi\": \"\",\n                \"jenisContainer\": \"7\",\n                \"jenisMuat\": \"\",\n                \"driver\": \"\"\n            }\n        ],\n        \"blPetikemasTertinggals\": [],\n        \"blDokumen\": []\n      },\n      {\n        \"kodeKelompokPos\": \"01\",\n        \"nomorPos\": \"000200000000\",\n        \"nomorBl\": \"MBL001\",\n        \"tanggalBl\": \"2025-01-01\",\n        \"nomorHostBl\": \"HBL002\",\n        \"tanggalHostBl\": \"2025-01-02\",\n        \"marking\": \"NO MARKING\",\n        \"npwpPengirim\": \"\",\n        \"namaPengirim\": \"NAMA SHIPPER\",\n        \"alamatPengirim\": \"ALAMAT SHIPPER\",\n        \"npwpPenerima\": \"0123456789123456\",\n        \"namaPenerima\": \"NAMA CONSIGNEE\",\n        \"alamatPenerima\": \"ALAMAT CONSIGNEE\",\n        \"npwpNotify\": \"\",\n        \"namaNotify\": \"SAME AS CONSIGNEE\",\n        \"alamatNotify\": \"SAME AS CONSIGNEE\",\n        \"berat\": 200.00,\n        \"dimensi\": 25.50,\n        \"jumlahContainer\": 1,\n        \"jenisKemasan\": \"CT\",\n        \"jumlahKemasan\": 100,\n        \"motherVessel\": \"MOTHER VESSEL\",\n        \"kodePelabuhanAsal\": \"CNSHZ\",\n        \"kodePelabuhanBongkar\": \"IDPTO\",\n        \"kodePelabuhanTransit\": \"CNSHZ\",\n        \"kodePelabuhanAkhir\": \"IDPTO\",\n        \"jumlahContainerTertinggal\": 0,\n        \"jumlahKemasanTertinggal\": 0,\n        \"flagKonsolidasi\": \"N\",\n        \"flagParsial\": \"N\",\n        \"flagPartof\": \"N\",\n        \"blHs\": [\n          {\n            \"seriHs\": 1,\n            \"kodeHs\": \"0808\",\n            \"uraianBarang\": \"PAKAIAN\"\n          }\n        ],\n        \"blPetikemasTerangkut\":[\n            {\n                \"seriContainer\": 1,\n                \"nomorContainer\": \"MSKU0000001\",\n                \"flB3\": \"\",\n                \"flTerangkut\": \"01\",\n                \"status\": \"\",\n                \"typeContainer\": \"1\",\n                \"ukuranContainer\": \"20\",\n                \"nomorSegel\": \"SEAL0101\",\n                \"nomorPolisi\": \"\",\n                \"jenisContainer\": \"7\",\n                \"jenisMuat\": \"\",\n                \"driver\": \"\"\n            }\n        ],\n        \"blPetikemasTertinggals\": [],\n        \"blDokumen\": []\n      }\n    ]\n}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/draft/{nomorAju}" : {
+      "summary" : "",
+      "description" : "",
+      "delete" : {
+        "tags" : [ "main-controller" ],
+        "summary" : "Delete Tt Draft NVOCC ke Ceisa 4.0",
+        "description" : "Endpoint digunakan untuk menghapus draft dokumen Manifes. Delete hanya untuk status \"draft\" dan \"ready\"",
+        "operationId" : "Draft Manifes",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "path",
+          "description" : "Nomor Aju Draft Dokumen Manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "204" : {
+            "description" : "No Content"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/kirim" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "kirim-controller" ],
+        "summary" : "Pindah Data NVOCC",
+        "description" : "Mengirim draft manifes yang sudah berstatus \"Ready\".",
+        "operationId" : "Proses Manifes",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NvoccRequest"
+              },
+              "example" : "{\n    \"nomorAju\": \"09000009192025012345678901\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/rekon" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "rekon-controller" ],
+        "summary" : "Rekon NVOCC",
+        "description" : "Melakukan rekonsiliasi (pecah pos) antara manifes operator sarana pengangkut dengan manifes NVOCC",
+        "operationId" : "Rekon Manifes",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NvoccRequest"
+              },
+              "example" : "{\n    \"nomorAju\": \"09000009192025012345678901\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/report-manifes/{idNvoccHeader}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "main-controller" ],
+        "summary" : "Get PDF Manifes",
+        "description" : "Mendapatkan PDF manifes dalam bentuk binary file",
+        "operationId" : "PDF Manifes",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "idNvoccHeader",
+          "in" : "path",
+          "description" : "idNvoccHeader didapatkan dari return pada saat mengirim draft manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ByteArrayResource"
+                },
+                "example" : null
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/nvocc/status/{nomorAju}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "main-controller" ],
+        "summary" : "Get History Status dan Respon Manifes NVOCC",
+        "description" : "Untuk mendapatkan history status atas aju manifes",
+        "operationId" : "Status Manifes",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Authorization",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorAju",
+          "in" : "path",
+          "description" : "Nomor Aju Dokumen Manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/outward" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint untuk mendapatkan data pos manifes inward yang dapat digunakan dalam pengisian data di dokumen pabean",
+        "operationId" : "Pos Manifes Outward",
+        "parameters" : [ {
+          "name" : "nomorBl",
+          "in" : "query",
+          "description" : "Nomor HBL",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "tanggalBl",
+          "in" : "query",
+          "description" : "Tanggal HBL",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeKantor",
+          "in" : "query",
+          "description" : "Kode Kantor Bea Cukai tempat daftar manifes",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "title" : "Generated schema for Root",
+                  "required" : [ "data", "message", "status" ],
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "string"
+                    },
+                    "message" : {
+                      "type" : "string"
+                    },
+                    "data" : {
+                      "type" : "array",
+                      "items" : {
+                        "required" : [ "houseBL", "jenisProses", "kodeKantor", "nomorDaftar", "nomorVoyage", "tanggalDaftar" ],
+                        "type" : "object",
+                        "properties" : {
+                          "kodeKantor" : {
+                            "type" : "string"
+                          },
+                          "jenisProses" : {
+                            "type" : "string"
+                          },
+                          "nomorDaftar" : {
+                            "type" : "string"
+                          },
+                          "nomorVoyage" : {
+                            "type" : "string"
+                          },
+                          "tanggalDaftar" : {
+                            "type" : "string"
+                          },
+                          "houseBL" : {
+                            "required" : [ "berat", "dimensi", "dokumen", "jenisKemasan", "jumlahKemasan", "jumlahPetikemas", "marking", "motherVessel", "nomorHouseBL", "nomorPos", "notify", "pelabuhanAkhir", "pelabuhanAsal", "pelabuhanBongkar", "pelabuhanTransit", "penerima", "pengirim", "petikemas", "tanggalHouseBL" ],
+                            "type" : "object",
+                            "properties" : {
+                              "nomorHouseBL" : {
+                                "type" : "string"
+                              },
+                              "nomorPos" : {
+                                "type" : "string"
+                              },
+                              "marking" : {
+                                "type" : "string"
+                              },
+                              "jenisKemasan" : {
+                                "type" : "string"
+                              },
+                              "motherVessel" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanAkhir" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanAsal" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanBongkar" : {
+                                "type" : "string"
+                              },
+                              "pelabuhanTransit" : {
+                                "type" : "string"
+                              },
+                              "berat" : {
+                                "type" : "number"
+                              },
+                              "dimensi" : {
+                                "type" : "number"
+                              },
+                              "jumlahKemasan" : {
+                                "type" : "number"
+                              },
+                              "jumlahPetikemas" : {
+                                "type" : "number"
+                              },
+                              "pengirim" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "penerima" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "notify" : {
+                                "required" : [ "alamat", "nama", "npwp" ],
+                                "type" : "object",
+                                "properties" : {
+                                  "npwp" : {
+                                    "type" : "string"
+                                  },
+                                  "nama" : {
+                                    "type" : "string"
+                                  },
+                                  "alamat" : {
+                                    "type" : "string"
+                                  }
+                                }
+                              },
+                              "petikemas" : {
+                                "type" : "array",
+                                "items" : {
+                                  "required" : [ "jenis", "jenisMuat", "nomor", "tipe", "ukuran" ],
+                                  "type" : "object",
+                                  "properties" : {
+                                    "nomor" : {
+                                      "type" : "string"
+                                    },
+                                    "tipe" : {
+                                      "type" : "string"
+                                    },
+                                    "jenis" : {
+                                      "type" : "string"
+                                    },
+                                    "ukuran" : {
+                                      "type" : "string"
+                                    },
+                                    "jenisMuat" : {
+                                      "type" : "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "dokumen" : {
+                                "type" : "array",
+                                "items" : {
+                                  "required" : [ "kodeDokumen", "kodeKantor", "nomorDokumen", "seriDokumen", "tanggalDokumen" ],
+                                  "type" : "object",
+                                  "properties" : {
+                                    "kodeKantor" : {
+                                      "type" : "string"
+                                    },
+                                    "kodeDokumen" : {
+                                      "type" : "string"
+                                    },
+                                    "nomorDokumen" : {
+                                      "type" : "string"
+                                    },
+                                    "seriDokumen" : { },
+                                    "tanggalDokumen" : {
+                                      "type" : "string"
+                                    }
+                                  }
+                                }
+                              },
+                              "tanggalHouseBL" : {
+                                "type" : "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example" : "{\"status\":\"iYRaROYIRjaWa\",\"message\":\"VJFJIOfecUJL\",\"data\":[{\"kodeKantor\":\"FNkN\",\"jenisProses\":\"rcKFYGxUxBq\",\"nomorDaftar\":\"FH\",\"nomorVoyage\":\"cDFuUeJwg\",\"tanggalDaftar\":\"pXPfcktiWYq\",\"houseBL\":{\"nomorHouseBL\":\"kIRKhknNUiwINJ\",\"nomorPos\":\"n\",\"marking\":\"YuhflK\",\"jenisKemasan\":\"PIDFMV\",\"motherVessel\":\"riQNDP\",\"pelabuhanAkhir\":\"nbuhBQekiyB\",\"pelabuhanAsal\":\"VOkujcbsip\",\"pelabuhanBongkar\":\"pblXvQCRWecohq\",\"pelabuhanTransit\":\"WnfAjf\",\"berat\":7.584170024005361E8,\"dimensi\":4.293339828323923E8,\"jumlahKemasan\":2.3694181545316595E8,\"jumlahPetikemas\":1.832294768196389E9,\"pengirim\":{\"npwp\":\"PAQVCOoGVEbro\",\"nama\":\"muRo\",\"alamat\":\"CSUsSoJSDq\"},\"penerima\":{\"npwp\":\"C\",\"nama\":\"kEqtNFFqSB\",\"alamat\":\"YvKlNAJrRJEEC\"},\"notify\":{\"npwp\":\"AXSTjYOmFfJJ\",\"nama\":\"SHTjQtQteakq\",\"alamat\":\"E\"},\"petikemas\":[{\"nomor\":\"GBak\",\"tipe\":\"YVYQM\",\"jenis\":\"amR\",\"ukuran\":\"FrxASECAQKojV\",\"jenisMuat\":\"BRqkdSsjjMhl\"}],\"dokumen\":[{\"kodeKantor\":\"gxmm\",\"kodeDokumen\":\"onVsBybikEdoq\",\"nomorDokumen\":\"rCtPvLPLtSobfF\",\"seriDokumen\":{},\"tanggalDokumen\":\"\"}],\"tanggalHouseBL\":\"yOeQht\"}}]}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/manifes/respon/pdf" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Mengambil PDF respon manifes NVOCC berdasarkan idRespon",
+        "operationId" : "PDF Respon",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "idRespon",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    }
+  },
+  "components" : {
+    "securitySchemes" : {
+      "beacukai-api-key" : {
+        "type" : "apiKey",
+        "name" : "beacukai-api-key",
+        "in" : "header"
+      },
+      "OAUTH2" : {
+        "type" : "oauth2",
+        "flows" : { }
+      }
+    }
+  }
+}

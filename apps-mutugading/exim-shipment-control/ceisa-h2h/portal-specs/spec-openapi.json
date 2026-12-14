@@ -1,0 +1,2486 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "openapi",
+    "description" : "API for Host To Host services.",
+    "termsOfService" : "Terms OF Service",
+    "contact" : {
+      "name" : "Backend Dev",
+      "url" : "www.beacukai.go.id",
+      "email" : "testing@beacukai.go.id"
+    },
+    "license" : {
+      "name" : "License of API",
+      "url" : "API License URL"
+    },
+    "version" : "2.0"
+  },
+  "servers" : [ {
+    "url" : "https://apis-gw.beacukai.go.id/v2/openapi"
+  } ],
+  "tags" : [ ],
+  "paths" : {
+    "/cnpibk/bc11/update-bc11" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mengirim data update BC 1.1",
+        "operationId" : "Update BC 1.1 Untuk BC 1.4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Welcome5"
+              },
+              "example" : "{\n    \"noBarang\": \"1234\",\n    \"tglHouse\": \"2022-01-01\",\n    \"noBc11\": \"1234\",\n    \"tglBc11\": \"2022-01-01\",\n    \"posBc11\": \"123412341234\",\n    \"kdGudang\": \"TES\",\n    \"nomorAju\": \"12345678901234520240717TESTICAN22071CN1\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/bc14/cek-status-bc14" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "untuk PT.POS Indonesia. Endpoint digunakan untuk mendapatkan status respon BC 1.4",
+        "operationId" : "Respon BC 1.4",
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "example" : "{\n  \"message\": \"Success Get data\",\n  \"status\": true,\n  \"data\": {\n    \"noAju\": \"NOMOR_AJU03047\",\n    \"noBc14\": \"000015\",\n    \"tglBc14\": \"2023-04-03\",\n    \"detailStatus\": [\n      {\n        \"kodeStatus\": \"203\",\n        \"uraianStatus\": \"CLEAR VALIDASI\",\n        \"waktuRekam\": \"2023-04-03 14:39:44.584\"\n      }\n    ]\n  }\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "noAju",
+        "in" : "query",
+        "description" : "Nomor Aju atas Bc 1.4",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/bc14/kirim-data" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "untuk PT.POS Indonesia mengirim data BC 1.4.\nNotes:\nJika dari awal belum terdapat detail barang, gunakan array kosong [] untuk pengisian payload barang",
+        "operationId" : "Kirim BC 1.4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array"
+              },
+              "example" : "[\n   {\n      \"bruto\":\"2\",\n      \"flightName\":\"Garuda Indonesia\",\n      \"flightNo\":\"GA123\",\n      \"jamDatang\":\"12:00:00\",\n      \"jamBerangkat\":\"01:00:00\",\n      \"kantong\":[\n         {\n            \"barang\":[\n               {\n                  \"alamatPenerima\":\"Jalan Pahlawan No. 10\",\n                  \"alamatPengirim\":\"Jalan Merdeka No. 15\",\n                  \"brutoBarang\":\"90\",\n                  \"hargaBarang\":\"100\",\n                  \"jumlahSatuan\":\"2\",\n                  \"namaPenerima\":\"Budi\",\n                  \"namaPengirim\":\"Andi\",\n                  \"noBarang\":\"CN200324-1\",\n                  \"posBarang\":\"0000\",\n                  \"subPosBarang\":\"0001\",\n                  \"subSubPosBarang\":\"0001\",\n                  \"subSubSubPosBarang\":\"0000\",\n                  \"uraianBarang\":\"Alat Tulis\"\n               },\n               {\n                  \"alamatPenerima\":\"Jalan Pahlawan No. 1\",\n                  \"alamatPengirim\":\"Jalan Merdeka No. 2\",\n                  \"brutoBarang\":\"10\",\n                  \"hargaBarang\":\"200\",\n                  \"jumlahSatuan\":\"3\",\n                  \"namaPenerima\":\"Dodi\",\n                  \"namaPengirim\":\"Cici\",\n                  \"noBarang\":\"CN200324-2\",\n                  \"posBarang\":\"0000\",\n                  \"subPosBarang\":\"0002\",\n                  \"subSubPosBarang\":\"0002\",\n                  \"subSubSubPosBarang\":\"0000\",\n                  \"uraianBarang\":\"Alat Mancing\"\n               }\n            ],\n            \"brutoKantong\":\"100\",\n            \"jnsDokAsal\":\"CN\",\n            \"noAju\":\"12345\",\n            \"noDokAsal\":\"67890\",\n            \"noKantong\":\"K0001\",\n            \"noSegel\":\"S0001\",\n            \"posBarang\":\"0000\",\n            \"subPosBarang\":\"0000\",\n            \"subSubPosBarang\":\"0000\",\n            \"subSubSubPosBarang\":\"0000\",\n            \"tglDokAsal\":\"2024-03-01\"\n         }\n      ],\n      \"kodeKantorBcAsal\":\"050100\",\n      \"kodeKantorBcTujuan\":\"009000\",\n      \"kodeKantorPosAsal\":\"12345\",\n      \"kodeKantorPosTujuan\":\"67890\",\n      \"kodeTpsAsal\":\"TPS001\",\n      \"kodeTpsTujuan\":\"TPS002\",\n      \"namaPengelolaTpsAsal\":\"VANANDA\",\n      \"namaPengelolaTpsTujuan\":\"RAHADIKA\",\n      \"noAju\":\"200320242\",\n      \"tglBrgkt\":\"2024-03-01\",\n      \"tglDatang\":\"2024-03-02\"\n   }\n]"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "example" : "{\n  \"body\": {},\n  \"statusCode\": \"ACCEPTED\",\n  \"statusCodeValue\": 0\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/bc14/pecah-pos" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "untuk PT.POS Indonesia melakukan pecah pos BC 1.4",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Welcome1"
+              },
+              "example" : "{\n  \"detail\": [\n    {\n      \"alamatPenerima\": \"Jalan Pahlawan No. 10\",\n      \"alamatPengirim\": \"Jalan Merdeka No. 15\",\n      \"hargaBarang\": \"500\",\n      \"brutoBarang\":\"10\",\n      \"jumlahSatuan\": \"50\",\n      \"namaPenerima\": \"Ari\",\n      \"namaPengirim\": \"Rival\",\n      \"noBarang\": \"09876\",\n      \"posBarang\": \"0001\",\n      \"seriBarang\": \"1\",\n      \"subPosBarang\": \"0000\",\n      \"subSubPosBarang\": \"0000\",\n      \"subSubSubPosBarang\": \"0000\",\n      \"uraianBarang\": \"Buku\"\n    },\n{\n      \"alamatPenerima\": \"Jalan Pahlawan No. 10\",\n      \"alamatPengirim\": \"Jalan Merdeka No. 15\",\n      \"hargaBarang\": \"500\",\n      \"brutoBarang\":\"10\",\n      \"jumlahSatuan\": \"50\",\n      \"namaPenerima\": \"Ari\",\n      \"namaPengirim\": \"Rival\",\n      \"noBarang\": \"8765\",\n      \"posBarang\": \"0001\",\n      \"seriBarang\": \"1\",\n      \"subPosBarang\": \"0000\",\n      \"subSubPosBarang\": \"0000\",\n      \"subSubSubPosBarang\": \"0000\",\n      \"uraianBarang\": \"Buku\"\n    }\n  ],\n  \"noBc14\": \"000055\",\n  \"noKantong\": \"K0008\",\n  \"tglBc14\": \"2023-08-16\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/billing-konsolidasi/tarik-billing" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mendapatkan respon Billing Konsolidasi. Respon dapat dilakukan untuk keseluruhan billing konsolidasi yang belum pernah dilakukan tarik respon.",
+        "operationId" : "Billing Konsolidasi",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/billing-konsolidasi/tarik-billing-by-kodeBilling" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mendapatkan respon Billing Konsolidasi. Respon didapatkan berdasarkan Kode Billing (dapat dilakukan berkali-kali).",
+        "operationId" : "Billing Konsolidasi By Kode Billing",
+        "parameters" : [ {
+          "name" : "kodeBilling",
+          "in" : "query",
+          "description" : "kode billing yang didapatkan dari tarik respon",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/daftar-tertentu/kirim-data" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "untuk PT. POS Indonesia kirim data barang tertentu",
+        "operationId" : "Barang Tertentu",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "[\n  {\n    \"asuransiTotal\": 0,\n    \"beratDokumen\": 0,\n    \"beratKartupos\": 0,\n    \"beratSurat\": 0,\n    \"beratTertentu\": 0,\n    \"beratTertentuAkhir\": 0,\n    \"cifTotalAkhir\": 0,\n    \"cifTotalAwal\": 0,\n    \"fobTotalAkhir\": 0,\n    \"fobTotalAwal\": 0,\n    \"freightTotal\": 0,\n    \"jabatanTtd\": \"STAFF\",\n    \"jumlahDokumen\": 0,\n    \"jumlahKartupos\": 0,\n    \"jumlahSurat\": 0,\n    \"jumlahTertentu\": 0,\n    \"jumlahTertentuAkhir\": 0,\n    \"kodeKantor\": \"009000\",\n    \"namaTtd\": \"PETUGAS A\",\n    \"nomorAjuTertentu\": \"NOMOR_AJU_TERTENTU_1\",\n    \"nomorBc14\": \"000001\",\n    \"nomorDaftar\": \"23109002812\",\n    \"subposDokumen\": \"\",\n    \"subposKartupos\": \"\",\n    \"subposSurat\": \"\",\n    \"subposTertentu\": \"\",\n    \"tanggalBc14\": \"2023-08-01\",\n    \"tanggalDaftar\": \"2023-08-01\"\n  }\n]"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/e-catalogue/getResponse" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "identityQualifierCode",
+        "in" : "query",
+        "description" : "",
+        "required" : false,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/e-invoice/getResponse" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/kirim-data-cnpibk" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Mengirimkan dokumen CN / PIBK impor secara seamless, langsung diproses untuk mendapatkan validasi di petugas bea dan cukai",
+        "operationId" : "Kirim Dokumen CN / PIBK Impor",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "[\n{\n    \"nomorAju\": \"12345678901234520240703IKCTEST13071TES\",\n    \"asalData\": \"S\",\n    \"jenisAju\": \"1\",\n    \"nomorBarang\": \"IKCTEST1307-1\",\n    \"nomorKantong\": \"IKCTEST1307-1\",\n    \"kodeKantor\": \"009000\",\n    \"kodeJenisPibk\": \"2\",\n    \"npwpPemberitahu\": \"123456789012345\",\n    \"kodeJenisAngkut\": \"4\",\n    \"namaPengangkut\": \"SF AIRLINE\",\n    \"nomorFlight\": \"SF019\",\n    \"kodePelMuat\": \"CNSHA\",\n    \"kodePelBongkar\": \"IDCGK\",\n    \"kodeMarketplace\": null,\n    \"namaMarketplace\": null,\n    \"nomorInvoice\": null,\n    \"tanggalInvoice\": null,\n    \"kodeNegaraAsal\": \"CN\",\n    \"nomorBC11\": \"000001\",\n    \"tanggalBC11\": \"2025-12-12\",\n    \"posBC11\": \"000100050000\",\n    \"kodeGudang\": \"IKC1\",\n    \"nomorMaster\": \"IKCTEST1307-1\",\n    \"tanggalMaster\": \"2024-07-03\",\n    \"nomorHouse\": \"IKCTEST1307-1\",\n    \"tanggalHouse\": \"2024-07-03\",\n    \"kodeJenisIdentitasPenerima\": \"5\",\n    \"nomorIdentitasPenerima\": \"010016202093000\",\n    \"npwpBilling\": \"000000000000000\",\n    \"namaPenerima\": \"zulham\",\n    \"alamatPenerima\": \"KEBON MANGGIS III NO.9 RT 10 RW02\",\n    \"nomorTelpPenerima\": \"096431507018000\",\n    \"namaPengirim\": \"SHANGHAI YIQING INDUSTRIAL LIMITED\",\n    \"alamatPengirim\": \"NO.1677A, HUMIN ROAD, ZHUANQIAO TO\",\n    \"kodeNegaraPengirim\": \"CN\",\n    \"kodeValuta\": \"USD\",\n    \"ndpbm\": \"16356\",\n    \"fobTotal\": \"50.00\",\n    \"asuransiTotal\": \"0.40\",\n    \"freightTotal\": \"0.00\",\n    \"cifTotal\": \"50.40\",\n    \"netto\": \"0.00\",\n    \"bruto\": \"1.50\",\n    \"totalBm\": \"62000.00\",\n    \"totalPph\": \"0.00\",\n    \"totalPpn\": \"97812.00\",\n    \"totalPpnbm\": \"0.00\",\n    \"totalBmtp\": \"0.00\",\n    \"totalBmad\": \"0.00\",\n    \"totalTagihan\": \"159478.00\",\n    \"namaGudang\": \"IKC\",\n    \"namaJenisPibk\": \"Barang Kiriman Melalui PJT\",\n    \"namaKantor\": \"DIREKTORAT INFORMASI KEPABEANAN DAN CUKAI\",\n    \"namaNegaraAsal\": \"CHINA\",\n    \"namaNegaraPengirim\": \"CHINA\",\n    \"namaPelBongkar\": \"Cengkareng / Soekarno Hatta (u)\",\n    \"namaPelMuat\": \"Shanghai\",\n    \"namaPemberitahu\": \"PT DEMOBEACUKAI\",\n    \"jumlahSeriBarang\": \"1\",\n    \"barang\": [\n        {\n            \"seriBarang\": \"1\",\n            \"hsCode\": \"32100091\",\n            \"uraianBarang\": \"(INCOTERM: CFR) WATER SOLUBLE PIGMENT\",\n            \"kodeNegaraAsal\": \"CN\",\n            \"jumlahKemasan\": \"0\",\n            \"jenisKemasan\": \"PK\",\n            \"cifBarang\": \"50.40\",\n            \"kodeSatuan\": \"PCE\",\n            \"jumlahSatuan\": \"1\",\n            \"flagBebas\": \"-\",\n            \"nomorSkep\": \"-\",\n            \"tglSkep\": \"-\",\n            \"jenisTarifBm\": \"1\",\n            \"tarifBm\": \"7.50\",\n            \"nilaiBm\": \"61825.68\",\n            \"tarifPpn\": \"11.00\",\n            \"nilaiPpn\": \"97478\",\n            \"tarifPph\": \"0.00\",\n            \"nilaiPph\": \"0.00\",\n            \"tarifPpnbm\": \"0.00\",\n            \"nilaiPpnbm\": \"0.00\",\n            \"tarifBmtp\": \"0.00\",\n            \"nilaiBmtp\": \"0.00\",\n            \"tarifBmad\": \"0.00\",\n            \"nilaiBmad\": \"0.00\",\n            \"nomorImei1\": \"-\",\n            \"nomorImei2\": \"-\",\n            \"freightBarang\": \"0.00\",\n            \"jenisTarifBmtp\": \"1\",\n            \"jenisTarifBmad\": \"1\",\n            \"hargaSatuan\": \"50.00\",\n            \"nettoBarang\": \"0\",\n            \"asuransiBarang\": \"0.40\",\n            \"fobBarang\": \"50.00\",\n            \"kodeKantor\": \"009000\",\n            \"namaKantor\": \"DIREKTORAT INFORMASI KEPABEANAN DAN CUKAI\",\n            \"namaNegaraAsal\": \"CHINA\",\n            \"kondisiBarang\": \"1\"\n        }\n    ],\n    \"kodeJenisIdentitasPengirim\": \"2\",\n    \"nomorIdentitasPengirim\": \"C0170938\",\n    \"kategoriBarangKiriman\": \"1\",\n    \"kodeNegaraTujuan\": \"ID\",\n    \"namaNegaraTujuan\": \"INDONESIA\"\n}\n]"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/kirim-data-cnpibk-ekspor" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Mengirimkan data CN / Barang Kiriman untuk ekspor",
+        "operationId" : "CN Ekspor",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : " [\n  {\n    \"jenisAju\": \"11\",\n    \"jenisEkspor\": \"1\",\n    \"nomorBarangKiriman\": \"050320250001\",\n    \"tanggalBarangKiriman\": \"2024-06-04\",\n    \"kantor\": \"050100\",\n    \"tps\": \"GRHA\",\n    \"negaraTujuan\": \"MY\",\n    \"incoterm\": \"CIF\",\n    \"valuta\": \"USD\",\n    \"biayaAngkut\": 10000000,\n    \"npwpPemberitahu\": \"123456789012345\",\n    \"namaPemberitahu\": \"BERKAT JAYA BERSAUDARA\",\n    \"namaPengirim\": \"Pengirim\",\n    \"alamatPengirim\": \"alamat Pengirim\",\n    \"jenisIdentitasPengirim\": \"3\",\n    \"nomorIdentitasPengirim\": \"020664868085000\",\n    \"teleponPegirim\": \"0812231XX\",\n    \"daerahAsalBarang\": \"1173\",\n    \"namaPenerima\": \"nama penerima\",\n    \"alamatPenerima\": \"alamat penerima\",\n    \"namaMarketplace\": \"nama marketplace\",\n    \"identitasMarketPlace\": \"nomor identitas marketplace\",\n    \"namaSaranaPengangkut\": \"Harapan Jaya\",\n    \"nomorVoyFlight\": \"001-047CC\",\n    \"caraAngkut\": \"2\",\n    \"fob\": 10000,\n    \"nilaiBk\": 0,\n    \"kodeKategoriEkspor\": \"41\",\n    \"cnBarangList\": [\n      {\n        \"seri\": 1,\n        \"kodeHs\": \"01022910\",\n        \"fob\": 58500,\n        \"jumlahSatuan\": 90,\n        \"jumlahKemasan\": 12,\n        \"satuanBarang\": \"MBR\",\n        \"kemasanBarag\": \"HG\",\n        \"bruto\": 5,\n        \"uraian\": \"uraian barang 1\"\n      },\n      {\n        \"seri\": 2,\n        \"kodeHs\": \"01022910\",\n        \"fob\": 58500,\n        \"jumlahSatuan\": 85,\n        \"jumlahKemasan\": 2,\n        \"satuanBarang\": \"MBR\",\n        \"kemasanBarag\": \"HG\",\n        \"bruto\": 10,\n        \"uraian\": \"uraian barang 2\"\n      }\n    ],\n    \"cnDokumenList\": [\n      {\n        \"seri\": 2,\n        \"dokumen\": \"920\",\n        \"nomor\": \"120/KME.09/2024\",\n        \"tanggal\": \"2024-06-04\",\n        \"kantor\": \"040300\"\n      },\n      {\n        \"seri\": 1,\n        \"dokumen\": \"960\",\n        \"nomor\": \"VC/KME.09/2024\",\n        \"tanggal\": \"2024-06-04\",\n        \"kantor\": \"040300\"\n      }\n    ],\n    \"cnBarangDokumenList\": [\n      {\n        \"seriBarang\": 1,\n        \"seriDokumen\": 2\n      },\n      {\n        \"seriBarang\": 2,\n        \"seriDokumen\": 1\n      }\n    ],\n    \"cnBarangTarifList\": [\n      {\n        \"seriBarang\": 1,\n        \"kodeHs\": \"33073000\",\n        \"jenisTarif\": \"1\",\n        \"tarif\": 7.5,\n        \"jenisPungutan\": \"BK\",\n        \"hargaEkspor\": 2000,\n        \"nilai\": 55000500\n      }\n    ],\n    \"cnSuratList\": [\n      {\n        \"jumlahSurat\": 1,\n        \"bruto\": 10,\n        \"nomorBarang\": \"test\",\n        \"negaraTujuan\": \"MY\",\n        \"namaPengirim\": \"test\",\n        \"alamatPengirim\": \"test\",\n        \"namaPenerima\": \"test\",\n        \"alamatPenerima\": \"test\",\n        \"jenisSurat\": 1\n      }\n    ]\n  }\n]"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "example" : null
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/kirim-data-pkbk" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Endpoint yang digunakan untuk mengirim dokumen PKBK Ekspor",
+        "operationId" : "PKBK Ekspor",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "[\n  {\n    \"nomorAju\": \"20250305000P1\",\n    \"npwpKonsol\": \"123456789012345\",\n    \"namaKonsol\": \"PT MONANG SIANIPAR ABADI\",\n    \"alamatKonsol\": \"ALAMAT KONSOLIDATOR\",\n    \"kantor\": \"040300\",\n    \"negaraTujuan\": \"MY\",\n    \"nomorVoyFlight\": \"012-174D\",\n    \"namaSaranaPengangkut\": \"BERKAT MAKMUR INDONESIA\",\n    \"nomorPetiKemas\": \"AAAA1234\",\n    \"jumlahPengemas\": 1,\n    \"jumlahKemasan\": 10,\n    \"cnList\": [\n      {\n        \"nomorBarangKiriman\": \"CNE-EXCEL-110720241604\",\n        \"tanggalBarangKiriman\": \"2024-06-04\",\n        \"nomorCn\": \"ACY152\",\n        \"tanggalCn\": \"2024-06-27\",\n        \"nomorNpe\": \"npe\",\n        \"tanggalNpe\": \"2024-06-27\"\n      }\n    ]\n  }\n]"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/respon/ekspor-by-dokumen" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Tarik respon, status, dan reject berdasarkan aju dokumen",
+        "operationId" : "Respon By Dokumen",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/respon/ekspor-by-tanggal-daftar" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Mendapatkan Data Respon berdasarkan Tanggal Daftar",
+        "operationId" : "Respon By Tanggal Daftar",
+        "parameters" : [ {
+          "name" : "tanggal",
+          "in" : "query",
+          "description" : "tanggal daftar dokumen, dengan format YYYY-MM-DD",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/respon/ekspor-by-tanggal-submit" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Mendapatkan Data Respon, Status, dan Reject berdasarkan Tanggal Submit",
+        "operationId" : "Respon By Tanggal Submit",
+        "parameters" : [ {
+          "name" : "tanggal",
+          "in" : "query",
+          "description" : "tanggal submit dokumen, dengan format YYYY-MM-DD",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/respon/tarik-respon" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mendapatkan respon CN PIBK. Respon dapat dilakukan untuk keseluruhan dokumen yang belum pernah dilakukan tarik respon. (satu kali tarik)",
+        "operationId" : "GET",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "nomorAju",
+        "in" : "query",
+        "description" : "",
+        "required" : false,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/respon/tarik-respon-by-aju" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mendapatkan respon CN PIBK. Respon yang didapatkan adalah respon berdasarkan Nomor Aju (dapat dilakukan berkali-kali).",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "nomorAju",
+        "in" : "query",
+        "description" : "",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/respon/tarik-respon-by-status" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint digunakan untuk mendapatkan respon CN PIBK berdasarkan status. Endpoint ini dapat digunakan apabila respon atas status tersebut belum ditarik sama sekali. Jika ingin menarik respon berulang, silahkan gunakan service tarik respon yang menggunakan parameter nomorAju.",
+        "parameters" : [ {
+          "name" : "status",
+          "in" : "query",
+          "description" : "status diisi dengan status yang ingin ditarik\n",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/cnpibk/xray/add-foto-xray" : {
+      "summary" : "",
+      "description" : "Add foro Xray",
+      "post" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "POST",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "images" : {
+                    "type" : "array",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "curl --location 'https://apis-gw.beacukai.go.id/v2/openapi/cnpibk/xray/kirim-foto-xray' \\\n--header 'beacukai-api-key: 44ef9019-14e1-49cc-b609-249acc88c0ba' \\\n--header 'Authorization: ••••••' \\\n--header 'Cookie: 5a079c2b9f5cf79489e1ee90985abc44=94c17c8c7e0a12ebdabb6a86882ae2da; Customs_Cookie=!00nIbYMNbbYQp/bMqjvUZdUUXkXrA2Kev8V9mwFgdP9Gq3wvXNxIdRwqZNGy1gDfTpmvNh+/2IT8IKk=; f5f845f886090f0f0fde652e413f725a=b49c8b596b51008a65a6f0dc2731b753' \\\n--form 'images=@\"/C:/Users/USER/Pictures/1_Full_Straight_Front_NA-cc7eb6e5096d758b4d094d81f7f5d8db.jpg\"' \\\n--form 'data=\"{\n  \\\"kodeKantor\\\": \\\"009000\\\",\n  \\\"nomorBlAwb\\\": \\\"CN1KOMTTT100625-07\\\",\n  \\\"tanggalBlAwb\\\": \\\"2025-03-10\\\",\n  \\\"nomorAju\\\": \\\"012345678901234500000020250310CN1KOMTTT100625-07CN1\\\"\n}\";type=application/json'"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/xray/get-foto-xray" : {
+      "summary" : "",
+      "description" : "Mengambil foto X-Ray",
+      "get" : {
+        "summary" : "",
+        "description" : "Mengambil foto X-Ray",
+        "operationId" : "ambil foto X-Ray",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "nomorAju",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "tanggalBlAwb",
+          "in" : "query",
+          "description" : "tanggalBlAwb",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorBlAwb",
+          "in" : "query",
+          "description" : "nomorBlAwb",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeKantor",
+          "in" : "query",
+          "description" : "kodeKantor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/cnpibk/xray/kirim-foto-xray" : {
+      "summary" : "",
+      "description" : "End point untuk kirim foto Xray",
+      "post" : {
+        "summary" : "",
+        "description" : "End point untuk kirim foto Xray",
+        "operationId" : "Kirim foto X-ray",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/x-www-form-urlencoded" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "images" : {
+                    "type" : "array",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "{\"images\":[{}]}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/consumer-webhook/check-log" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "GET",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/document" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "document-controller" ],
+        "summary" : "API Penerimaan Dokumen",
+        "description" : "",
+        "operationId" : "Kirim Dokumen Pabean",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "isRevision",
+          "in" : "query",
+          "description" : "true=data yang dikirim adalah data perbaikan (BCF); Berlaku pada dokumen BC 3.0 dan TPB",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "isFinal",
+          "in" : "query",
+          "description" : "true=data langsung dikirim; false=data menjadi draft; default=false",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object"
+              },
+              "example" : "Sesuai JSON Schema Dokumen Pabean"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"status\": \"OK\",\n    \"message\": \"Sukses, Data Berhasil Ditambahkan\",\n    \"idHeader\": \"fbb63046-9b24-4649-98ae-bfcb0aa82f09\"\n}"
+              }
+            }
+          },
+          "400" : {
+            "description" : "BAD REQUEST",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n\t\"status\": \"FAILED\",\n\t\"message\": \"Gagal, Npwp Perusahaan/ PPJK Berbeda.\",\n\t\"nomorAju\": \"00002000157720250820100512\"\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/document/check" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "document-controller" ],
+        "summary" : "Check JSON Schema",
+        "description" : "",
+        "operationId" : "Cek JSON Schema",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object"
+              },
+              "example" : "Sesuai JSON Schema Dokumen Pabean"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"status\": \"success\",\n    \"message\": \"JSON Schema Valid\"\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/document/detail/{jenisDokumen}/{nomorAju}/{kodeKantor}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Get Dokumen Pabean Pemasukan",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "path",
+          "description" : "Nomor Aju 26 digit yang ingin ditarik datanya",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "jenisDokumen",
+          "in" : "path",
+          "description" : "jenis dokumen diisi 23 untuk BC 2.3 atau 27 untuk BC 2.7 atau 33 untuk BC 3.3",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeKantor",
+          "in" : "path",
+          "description" : "kode kantor daftar dari dokumen pabean",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "500" : {
+            "description" : "Data tidak ditemukan",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"status\": \"false\",\n    \"message\": \"Data Tidak Dapat Diakses\",\n    \"data\": []\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/download-respon" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Get PDF Respon",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "path",
+          "in" : "query",
+          "description" : "URL path PDF yang didapatkan dari hasil hit endpoint status",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/e-monitoring/laporan/get-status-Monitoring-laporan" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "Kirim Laporan E-Monitoring H@H Service" ],
+        "summary" : "",
+        "description" : "Fetches list dokumen pemasukan kuota lokal data\n",
+        "operationId" : "getListDokumenPemasukanKuotaLokal",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "traceId",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/e-monitoring/laporan/inventori" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Kirim Laporan E-Monitoring H@H Service" ],
+        "summary" : "",
+        "description" : "Api penerimaan laporan inventori perusahaan dengan beberapa parameter\n",
+        "operationId" : "receiveDocument\t",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "isFinal",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "isRevision",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/e-monitoring/laporan/mutasi" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "Kirim Laporan E-Monitoring H@H Service" ],
+        "summary" : "",
+        "description" : "Api penerimaan laporan mutasi barang perusahaan dengan beberapa parameter\n",
+        "operationId" : "receiveMutasi",
+        "parameters" : [ {
+          "name" : "isRevision",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "isFinal",
+          "in" : "query",
+          "description" : "",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/file/barang" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "file-controller" ],
+        "summary" : "",
+        "description" : "file-controller\t",
+        "operationId" : "uploadFileBarangUsingPOST\t",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found\n"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/file/dokumen" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "file-controller" ],
+        "summary" : "",
+        "description" : "uploadFileDokumen",
+        "operationId" : "uploadFileDokumenUsingPOST\t",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "{\n  \"info\": {\n    \"_postman_id\": \"6092dc98-41af-4e54-8d2f-72ebf77e6ef6\",\n    \"name\": \"H2H Upload Dokap dan Gambar PROD OpenAPI\",\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\",\n    \"_exporter_id\": \"15271979\"\n  },\n  \"item\": [\n    {\n      \"name\": \"UPLOAD DOKAP-SINGLE\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Accept-Language\",\n            \"value\": \"en-US,en;q=0.9\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Dest\",\n            \"value\": \"empty\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Mode\",\n            \"value\": \"cors\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Site\",\n            \"value\": \"same-site\"\n          },\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\",\n            \"type\": \"text\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/dummy_4mb.pdf\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"nomorAju\\\": \\\"000020SUJ64320260130000001\\\", \\\"seriDokumen\\\": 1, \\\"npwp\\\": \\\"1000000000554429\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/dokumen\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"dokumen\"\n          ]\n        }\n      },\n      \"response\": []\n    },\n    {\n      \"name\": \"UPLOAD GAMBAR-SINGLE\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\",\n            \"type\": \"text\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/Screenshot 2026-05-06 125947.jpg\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"keterangan\\\":\\\"barang1\\\", \\\"nomorAju\\\": \\\"000020SUJ64320260130000001\\\", \\\"seriBarang\\\": 2, \\\"npwp\\\": \\\"1000000000554429\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/barang\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"barang\"\n          ]\n        }\n      },\n      \"response\": []\n    },\n    {\n      \"name\": \"UPLOAD DOKAP NPD\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Accept-Language\",\n            \"value\": \"en-US,en;q=0.9\"\n          },\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Dest\",\n            \"value\": \"empty\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Mode\",\n            \"value\": \"cors\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Site\",\n            \"value\": \"same-site\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/dummy_4mb.pdf\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"nomorAju\\\": \\\"000020LIP58420260507788007\\\", \\\"seriDokumen\\\": 1, \\\"npwp\\\": \\\"0123456789012345\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/upload-dokap-npd\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"upload-dokap-npd\"\n          ]\n        }\n      },\n      \"response\": []\n    }\n  ]\n}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found\n"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/file/upload-dokap-npd" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "tags" : [ "file-controller" ],
+        "summary" : "",
+        "description" : "uploadFileDokumenNpd",
+        "operationId" : "uploadFileDokumenNpdUsingPOST\t",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "description" : "file",
+                    "format" : "binary",
+                    "readOnly" : false
+                  },
+                  "param" : {
+                    "description" : "param",
+                    "readOnly" : false
+                  }
+                }
+              },
+              "example" : "{\n  \"info\": {\n    \"_postman_id\": \"6092dc98-41af-4e54-8d2f-72ebf77e6ef6\",\n    \"name\": \"H2H Upload Dokap dan Gambar PROD OpenAPI\",\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\",\n    \"_exporter_id\": \"15271979\"\n  },\n  \"item\": [\n    {\n      \"name\": \"UPLOAD DOKAP-SINGLE\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Accept-Language\",\n            \"value\": \"en-US,en;q=0.9\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Dest\",\n            \"value\": \"empty\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Mode\",\n            \"value\": \"cors\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Site\",\n            \"value\": \"same-site\"\n          },\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\",\n            \"type\": \"text\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/dummy_4mb.pdf\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"nomorAju\\\": \\\"000020SUJ64320260130000001\\\", \\\"seriDokumen\\\": 1, \\\"npwp\\\": \\\"1000000000554429\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/dokumen\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"dokumen\"\n          ]\n        }\n      },\n      \"response\": []\n    },\n    {\n      \"name\": \"UPLOAD GAMBAR-SINGLE\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\",\n            \"type\": \"text\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/Screenshot 2026-05-06 125947.jpg\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"keterangan\\\":\\\"barang1\\\", \\\"nomorAju\\\": \\\"000020SUJ64320260130000001\\\", \\\"seriBarang\\\": 2, \\\"npwp\\\": \\\"1000000000554429\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/barang\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"barang\"\n          ]\n        }\n      },\n      \"response\": []\n    },\n    {\n      \"name\": \"UPLOAD DOKAP NPD\",\n      \"protocolProfileBehavior\": {\n        \"disabledSystemHeaders\": {\n          \"accept-encoding\": true\n        }\n      },\n      \"request\": {\n        \"auth\": {\n          \"type\": \"bearer\",\n          \"bearer\": [\n            {\n              \"key\": \"token\",\n              \"value\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzbXo1OTYwdE9MbkhhT0JLTHRQSG15N2VmT0plQVo5UmVZdk...\",\n              \"type\": \"string\"\n            }\n          ]\n        },\n        \"method\": \"POST\",\n        \"header\": [\n          {\n            \"key\": \"Accept-Language\",\n            \"value\": \"en-US,en;q=0.9\"\n          },\n          {\n            \"key\": \"Beacukai-Api-Key\",\n            \"value\": \"f662de2e-1d35-4b11-b2fd-ee164a5c9d83\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Dest\",\n            \"value\": \"empty\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Mode\",\n            \"value\": \"cors\"\n          },\n          {\n            \"key\": \"Sec-Fetch-Site\",\n            \"value\": \"same-site\"\n          }\n        ],\n        \"body\": {\n          \"mode\": \"formdata\",\n          \"formdata\": [\n            {\n              \"type\": \"file\",\n              \"key\": \"file\",\n              \"src\": \"/C:/Users/User/Downloads/dummy_4mb.pdf\"\n            },\n            {\n              \"type\": \"text\",\n              \"key\": \"param\",\n              \"value\": \"{\\\"nomorAju\\\": \\\"000020LIP58420260507788007\\\", \\\"seriDokumen\\\": 1, \\\"npwp\\\": \\\"0123456789012345\\\"}\"\n            }\n          ]\n        },\n        \"url\": {\n          \"raw\": \"https://apis-gw.beacukai.go.id/v2/openapi/file/upload-dokap-npd\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"apis-gw\",\n            \"beacukai\",\n            \"go\",\n            \"id\"\n          ],\n          \"path\": [\n            \"v2\",\n            \"openapi\",\n            \"file\",\n            \"upload-dokap-npd\"\n          ]\n        }\n      },\n      \"response\": []\n    }\n  ]\n}"
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "201" : {
+            "description" : "Created"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found\n"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/gate/dokumen" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Get Data Dokumen Pabean Untuk Pemasukan (Gate In)",
+        "operationId" : "Data Dokumen Pabean",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "Nomor aju dokumen pabean",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "example" : "{\n\"nomorAju\" : \"\",\n\"kodeDokumen\" : \"\",\n\"jalur\" : \"\",\n\"ListKontainer\" : [],\n\"ListKemasan\" : []\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/gate/kemasan/gate-in" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Melakukan Perekaman Data Gate In Kemasan di TPB untuk TPB Mandiri",
+        "operationId" : "Data Gate In Kemasan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object"
+              },
+              "example" : "{\n\"nomorAju\" : \"\",\n\"nomorPolisi\" : \"\",\n\"waktuGate\" : \"yyyy-mm-ddTHH:mm:ssZ\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/gate/kemasan/gate-out" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Melakukan Perekaman Data Gate Out kemasan di TPB untuk TPB Mandiri",
+        "operationId" : "Data Gate Out Kemasan",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi\t",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "{\n\"nomorAju\" : \"\",\n\"nomorPolisi\" : \"\",\n\"nomorSegel\" : \"\",\n\"waktuGate\" : \"yyyy-mm-ddTHH:mm:ssZ\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/gate/kontainer/gate-in" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Melakukan Perekaman Data Gate In Kontainer di TPB untuk TPB Mandiri",
+        "operationId" : "Data Gate In Kontainer",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object"
+              },
+              "example" : "{\n\"nomorAju\" : \"\",\n\"nomorKontainer\" : \"\",\n\"waktuGate\" : \"yyyy-mm-ddTHH:mm:ssZ\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/gate/rekam-hasil-bongkar" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Perekaman Hasil Bongkar dengan Hasil Sesuai, Jika tidak sesuai jangan menggunakan endpoint ini",
+        "operationId" : "Hasil Bongkar Sesuai",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object"
+              },
+              "example" : "{\n\"nomorAju\" : \"000000000000000\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/gate/rekam-hasil-stuffing" : {
+      "summary" : "",
+      "description" : "",
+      "post" : {
+        "summary" : "",
+        "description" : "Perekaman Hasil Stuffing dengan Hasil Sesuai, Jika tidak sesuai jangan menggunakan endpoint ini",
+        "operationId" : "Hasil Stuffing Sesuai",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "example" : "{\n\"nomorAju\" : \"000000000000000\"\n}"
+            }
+          }
+        },
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/generate-pungutan/20/{nomorAju}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "nomorAju",
+        "in" : "path",
+        "description" : "nomor aju dokumen pabean BC 2.0",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/kurs/{kodeValuta}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Kurs Valuta (NDPBM)",
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"status\": \"true\",\n    \"message\": \"success\",\n    \"data\": [\n        {\n            \"nilaiKurs\": \"12719.35\"\n        }\n    ]\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "kodeValuta",
+        "in" : "path",
+        "description" : "Kode valuta berdasarkan Referensi Valuta",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/manifes-bc11" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Inward Manifes BC 1.1",
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n  \"bendera\": \"string\",\n  \"caraPengangkutan\": \"string\",\n  \"idManifesDetail\": \"string\",\n  \"kodeGudang\": \"string\",\n  \"listContainer\": [\n    {\n      \"jenisKontainer\": \"string\",\n      \"noKontainer\": \"string\",\n      \"tipeKontainer\": \"string\",\n      \"ukuranKontainer\": \"string\"\n    }\n  ],\n  \"namaPemilik\": \"string\",\n  \"namaPenerima\": \"string\",\n  \"namaSaranaPengangkut\": \"string\",\n  \"nilaiSimi\": \"string\",\n  \"noBc11\": \"string\",\n  \"noPos\": \"string\",\n  \"noVoyage\": \"string\",\n  \"npwpPemilk\": \"string\",\n  \"npwpPenerima\": \"string\",\n  \"pelAsal\": \"string\",\n  \"pelBongkar\": \"string\",\n  \"pelTransit\": \"string\",\n  \"respon\": \"string\",\n  \"tglBc11\": \"string\",\n  \"tglTiba\": \"string\"\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "nama",
+        "in" : "query",
+        "description" : "Nama Importir",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "noHostBl",
+        "in" : "query",
+        "description" : "Nomor host B/L",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "tglHostBl",
+        "in" : "query",
+        "description" : "Tanggal host B/L dengan format DD-MM-YYYY",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "kodeKantor",
+        "in" : "query",
+        "description" : "Kode Kantor Daftar Inward Manifes berdasarkan Referensi Kantor",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/referensi/kurs/valuta" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Data Valuta",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"status\": true,\n    \"message\": \"Data Valuta Berhasil ditarik\",\n    \"total\": 26,\n    \"data\": [\n        {\n            \"kodeValuta\": \"AUD\",\n            \"namaValuta\": \"AUSTRALIAN DOLLAR\",\n            \"nilaiKurs\": \"12425.28\"\n        },\n        {\n            \"kodeValuta\": \"BND\",\n            \"namaValuta\": \"BRUNEI DOLLAR\",\n            \"nilaiKurs\": \"14135.41\"\n        },\n        {\n            \"kodeValuta\": \"CAD\",\n            \"namaValuta\": \"CANADIAN DOLLAR\",\n            \"nilaiKurs\": \"12769.74\"\n        },\n        {\n            \"kodeValuta\": \"CHF\",\n            \"namaValuta\": \"SWISS FRANC\",\n            \"nilaiKurs\": \"21862.43\"\n        },\n        {\n            \"kodeValuta\": \"CNY\",\n            \"namaValuta\": \"YUAN RENMINBI\",\n            \"nilaiKurs\": \"2720.41\"\n        },\n        {\n            \"kodeValuta\": \"DKK\",\n            \"namaValuta\": \"DANISH KRONE\",\n            \"nilaiKurs\": \"2698.38\"\n        },\n        {\n            \"kodeValuta\": \"EUR\",\n            \"namaValuta\": \"EURO\",\n            \"nilaiKurs\": \"20172.02\"\n        },\n        {\n            \"kodeValuta\": \"GBP\",\n            \"namaValuta\": \"POUND STERLING\",\n            \"nilaiKurs\": \"24149.78\"\n        },\n        {\n            \"kodeValuta\": \"HKD\",\n            \"namaValuta\": \"HONG KONG DOLLAR\",\n            \"nilaiKurs\": \"2314.38\"\n        },\n        {\n            \"kodeValuta\": \"IDR\",\n            \"namaValuta\": \"RUPIAH\",\n            \"nilaiKurs\": \"1\"\n        },\n        {\n            \"kodeValuta\": \"INR\",\n            \"namaValuta\": \"INDIAN RUPEE\",\n            \"nilaiKurs\": \"193.18\"\n        },\n        {\n            \"kodeValuta\": \"JPY\",\n            \"namaValuta\": \"YEN\",\n            \"nilaiKurs\": \"114.0389\"\n        },\n        {\n            \"kodeValuta\": \"KRW\",\n            \"namaValuta\": \"WON\",\n            \"nilaiKurs\": \"13.56\"\n        },\n        {\n            \"kodeValuta\": \"KWD\",\n            \"namaValuta\": \"KUWAUTI DINAR\",\n            \"nilaiKurs\": \"58306.17\"\n        },\n        {\n            \"kodeValuta\": \"LKR\",\n            \"namaValuta\": \"SRI LANGKA RUPEE\",\n            \"nilaiKurs\": \"54.61\"\n        },\n        {\n            \"kodeValuta\": \"MMK\",\n            \"namaValuta\": \"KYAT\",\n            \"nilaiKurs\": \"8.64\"\n        },\n        {\n            \"kodeValuta\": \"MYR\",\n            \"namaValuta\": \"MALAYSIAN RINGGIT\",\n            \"nilaiKurs\": \"4453.99\"\n        },\n        {\n            \"kodeValuta\": \"NOK\",\n            \"namaValuta\": \"NORWEGIAN KRONE\",\n            \"nilaiKurs\": \"1907.36\"\n        },\n        {\n            \"kodeValuta\": \"NZD\",\n            \"namaValuta\": \"NEW ZEALAND DOLLAR\",\n            \"nilaiKurs\": \"10119.6\"\n        },\n        {\n            \"kodeValuta\": \"PHP\",\n            \"namaValuta\": \"PHILIPPINES PESO\",\n            \"nilaiKurs\": \"286.44\"\n        },\n        {\n            \"kodeValuta\": \"PKR\",\n            \"namaValuta\": \"PAKISTAN RUPEE\",\n            \"nilaiKurs\": \"65.5\"\n        },\n        {\n            \"kodeValuta\": \"SAR\",\n            \"namaValuta\": \"SAUDI RIYAL\",\n            \"nilaiKurs\": \"4837.26\"\n        },\n        {\n            \"kodeValuta\": \"SEK\",\n            \"namaValuta\": \"SWEDISH KRONE\",\n            \"nilaiKurs\": \"1824.97\"\n        },\n        {\n            \"kodeValuta\": \"SGD\",\n            \"namaValuta\": \"SINGAPORE DOLLAR\",\n            \"nilaiKurs\": \"14144.03\"\n        },\n        {\n            \"kodeValuta\": \"THB\",\n            \"namaValuta\": \"BAHT\",\n            \"nilaiKurs\": \"539.63\"\n        },\n        {\n            \"kodeValuta\": \"USD\",\n            \"namaValuta\": \"US DOLLAR\",\n            \"nilaiKurs\": \"18155\"\n        }\n    ]\n}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/referensi/pelabuhan-dalam-negeri/{kodeKantor}" : {
+      "summary" : "",
+      "description" : "Digunakan untuk mendapatkan data pelabuhan dalam negeri berdasarkan Kode Kantor Bea Cukai sesuai referensi kode kantor",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Pelabuhan Dalam Negeri",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "kodeKantor",
+        "in" : "path",
+        "description" : "Kode Kantor Bea Cukai sesuai referensi kode kantor",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/referensi/pelabuhan-luar-negeri/{kata}" : {
+      "summary" : "",
+      "description" : "Digunakan untuk mendapatkan data pelabuhan luar negeri berdasarkan uraian nama pelabuhan",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Pelabuhan Luar Negeri",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "kata",
+        "in" : "path",
+        "description" : "nama pelabuhan yang ingin dicari",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/referensi/satuan-barang" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "parameters" : [ {
+          "name" : "page",
+          "in" : "query",
+          "description" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "description" : "sort",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "description" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "kodeSatuanBarang",
+          "in" : "query",
+          "description" : "kodeSatuanBarang",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/referensi/tps-gudang/{kodeKantor}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "operationId" : "Kode Gudang TPS",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "kodeKantor",
+        "in" : "path",
+        "description" : "Kode Kantor Bea Cukai sesuai referensi kode kantor",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/respon/billing" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Digunakan untuk mendapatkan file PDF billing",
+        "operationId" : "Billing PDF",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Bearer Token yang didapatkan dari hasil otorisasi",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "kodeBilling",
+        "in" : "query",
+        "description" : "kode billing",
+        "required" : false,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/respon/cetak-formulir" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "respon-controller" ],
+        "summary" : "downloadFormulir",
+        "description" : "Digunakan untuk mendapatkan file PDF atas dokumen pabean yang statusnya sudah mendapatkan nomor pendaftaran",
+        "parameters" : [ {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "bearer token yang didapat dari hasil login di elemen \"access_token\"",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "nomor aju dokumen pabean",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/respon/cetak-formulir/draft" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Digunakan untuk mendapatkan file PDF atas dokumen pabean yang statusnya masih draft",
+        "operationId" : "Formulir Draft PDF",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "bearer token yang didapat dari hasil login di elemen \"access_token\"",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "nomorAju",
+        "in" : "query",
+        "description" : "nomor aju dokumen pabean",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/respon/cetak-formulir/final" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Digunakan untuk mendapatkan file PDF atas dokumen pabean yang statusnya sudah mendapat nomor pendaftaran",
+        "operationId" : "Formulir Final PDF",
+        "parameters" : [ {
+          "name" : "nomorAju",
+          "in" : "query",
+          "description" : "nomor aju dokumen pabean",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "bearer token yang didapat dari hasil login di elemen \"access_token\"",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/respon/npe-bc33/{kodeDokumen}/{tanggalDokumen}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Untuk mendapatkan data NPE atas dokumen BC 3.3 yang akan masuk ke dalam PLB",
+        "operationId" : "NPE BC 3.3",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Token yang didapatkan hasil autentikasi.",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "kodeDokumen",
+        "in" : "path",
+        "description" : "kode dokumen diinput \"33\"",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "tanggalDokumen",
+        "in" : "path",
+        "description" : "Tanggal Dokumen BC 3.3",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "kodeGudang",
+        "in" : "query",
+        "description" : "Kode Gudang PLB Penerima",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/respon/pdf" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Digunakan untuk mendapatkan file PDF Respon",
+        "operationId" : "File PDF Respon",
+        "responses" : {
+          "default" : {
+            "description" : "Default"
+          }
+        },
+        "security" : [ { } ]
+      },
+      "parameters" : [ {
+        "name" : "kodeRespon",
+        "in" : "query",
+        "description" : "kode respon didapatkan melalui endpoint get status by nomor aju",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "Authorization",
+        "in" : "header",
+        "description" : "Token yang didapatkan hasil autentikasi.",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "beacukai-api-key",
+        "in" : "header",
+        "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      }, {
+        "name" : "nomorAju",
+        "in" : "query",
+        "description" : "Nomor Aju dokumen yang dicari. Maksimal 26 Karakter. Hanya dapat mengambil dokumen yang statusnya Host to Host",
+        "required" : true,
+        "schema" : {
+          "type" : "string"
+        }
+      } ]
+    },
+    "/status" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "status-controller" ],
+        "summary" : "API mendapatkan list status dokumen belum diambil",
+        "description" : "Endpoint digunakan untuk mendapatkan riwayat status dan respon dari dokumen yang belum diambil berdasarkan NITKU",
+        "operationId" : "Respon / Status By NITKU",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "idPerusahaan",
+          "in" : "query",
+          "description" : "NITKU perusahaan",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Token yang didapatkan hasil autentikasi.",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/status/{nomorAju}" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "tags" : [ "status-controller" ],
+        "summary" : "API mendapatkan list status dokumen berdasarkan nomor aju.",
+        "description" : "Endpoint digunakan untuk mendapatkan riwayat status dan respon dari dokumen per nomor aju.",
+        "operationId" : "Respon / Status By Nomor Aju",
+        "parameters" : [ {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "nomorAju",
+          "in" : "path",
+          "description" : "Nomor Aju dokumen yang dicari. Maksimal 26 Karakter. Hanya dapat mengambil dokumen yang statusnya Host to Host",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Token yang didapatkan hasil autentikasi.",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object"
+                },
+                "example" : "{\n    \"dataStatus\":[{\n        \"nomorAju\":\"Nomor Aju\",\n        \"kodeStatus\":\"Kode Status\",\n        \"nomorDaftar\":\"Nomor Daftar\",\n        \"tanggalDaftar\":\"Tanggal Daftar\",\n        \"waktuStatus\":\"Waktu Status\",\n        \"keterangan\":\"Keterangan\"\n    }],\n    \"dataRespon\":[{\n        \"nomorAju\":\"Nomor Aju\",\n        \"kodeRespon\":\"Kode Respon\",\n        \"nomorDaftar\":\"Nomor Daftar\",\n        \"tanggalDaftar\":\"Tanggal Daftar\",\n        \"nomorRespon\":\"Nomor Respon\",\n        \"tanggalRespon\":\"Tanggal Respon\",\n        \"waktuRespon\":\"Waktu Respon\",\n        \"waktuStatus\":\"Waktu Status\",\n        \"keterangan\":\"Keterangan\",\n        \"pesan\":[\n            { \"uraian1\", \"uraian2\" }\n        ],\n        \"Pdf\":\"Base64encode PDF file\"\n    }]\n}"
+              }
+            }
+          },
+          "401" : {
+            "description" : "Unauthorized"
+          },
+          "403" : {
+            "description" : "Forbidden"
+          },
+          "404" : {
+            "description" : "Not Found"
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/tarif-hs" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "Endpoint untuk mendapatkan data tarif BM MFN dan tarif PDRI berdasarkan Pos Tarif atau Kode HS 8 Digit",
+        "operationId" : "Tarif BM PDRI",
+        "parameters" : [ {
+          "name" : "tanggal",
+          "in" : "query",
+          "description" : "tanggal hari ini dengan format YYYY-MM-DD",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Authorization",
+          "in" : "header",
+          "description" : "Token yang didapatkan hasil autentikasi.",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "beacukai-api-key",
+          "in" : "header",
+          "description" : "API Key yang didapatkan dari registrasi host to host di Portal Pengguna Jasa",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "kodeHs",
+          "in" : "query",
+          "description" : "kode hs 8 digit yang ingin diketahui tarif BM MFN dan PDRI nya",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : { },
+                "example" : "{\n    \"status\": \"OK\",\n    \"message\": \"HS di dapatkan \",\n    \"posTarif\": [\n        {\n            \"kodeHs\": null,\n            \"kodeFasilitas\": null,\n            \"kodeSatuan\": null,\n            \"kodeJenisTarif\": \"1\",\n            \"kodeJenisPungutan\": \"BM\",\n            \"tarif\": 0.0\n        },\n        {\n            \"kodeHs\": null,\n            \"kodeFasilitas\": null,\n            \"kodeSatuan\": null,\n            \"kodeJenisTarif\": null,\n            \"kodeJenisPungutan\": \"PPN\",\n            \"tarif\": 0.0\n        }\n    ],\n    \"hargaEkspor\": null\n}"
+              }
+            }
+          }
+        },
+        "security" : [ { } ]
+      }
+    },
+    "/v1/Npwp16/perusahaan/cek-jenis-kegiatan" : {
+      "summary" : "",
+      "description" : "",
+      "get" : {
+        "summary" : "",
+        "description" : "",
+        "parameters" : [ {
+          "name" : "npwp",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "jenisKegiatan",
+          "in" : "query",
+          "description" : "",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : ""
+          },
+          "401" : {
+            "description" : ""
+          },
+          "403" : {
+            "description" : ""
+          },
+          "404" : {
+            "description" : ""
+          }
+        },
+        "security" : [ { } ]
+      }
+    }
+  },
+  "components" : {
+    "securitySchemes" : {
+      "beacukai-api-key" : {
+        "type" : "apiKey",
+        "name" : "beacukai-api-key",
+        "in" : "header"
+      },
+      "OAUTH2" : {
+        "type" : "oauth2",
+        "flows" : { }
+      }
+    }
+  }
+}
