@@ -69,20 +69,21 @@ CLI `services/finance/cmd/sync-mb-active`, cek permission `HasPermission(ctx, "f
 - Dokumen ada di repo **`docs-markdown`** (`github.com/mutugading/docs-markdown`, folder `goapps/tqm/`), sejajar
   dengan repo kode di workspace (`goapps/docs-markdown/`). Kalau belum ada:
   `git clone https://github.com/mutugading/docs-markdown.git` di root workspace.
-- Branch kode **`feat/tqm`** di setiap repo yang disentuh (`goapps-backend`, `goapps-frontend`,
-  `goapps-shared-proto`), dibuat dari `main`. Satu branch panjang, bukan satu branch
-  per task. Developer boleh membuat branch pendek dari `feat/tqm` per task lalu PR ke `feat/tqm`.
-- Clone biasa sudah cukup. Kalau satu mesin juga mengerjakan proyek lain di repo yang sama, pakai
-  `git worktree` (mis. `git -C goapps-backend worktree add ../.wt-tqm/backend feat/tqm`) supaya tidak
-  perlu berganti branch di folder yang sama.
+- **Satu branch per fase** di setiap repo yang disentuh (`goapps-backend`, `goapps-frontend`,
+  `goapps-shared-proto`), dibuat dari `main` dan di-merge ke `main` lewat PR saat fase selesai. Fase 0+1:
+  `feat/tqm-sample-request` (merged 2026-12-14). Fase 2: `feat/tqm-sample-lab`. Branch lama `feat/tqm` dan
+  `feat/tqm-prerebase-*` hanya arsip.
+- Kerjakan di checkout utama (bukan worktree `.wt-tqm`). Pakai `git worktree` hanya kalau mesin yang sama
+  juga sedang mengerjakan branch lain di repo yang sama.
 - Commit per path (jangan `git add -A`). Dilarang `stash`/`reset`/`checkout`/`rebase`/`push --force`
   tanpa izin. Dokumen: `git -C docs-markdown commit goapps/tqm/ -m "[Q0xx] ..."`.
 - Satu task = satu commit per repo kode + satu commit di `docs-markdown` (TASKS/ARCHIVE/ACCEPTANCE) dengan ID task
   yang sama.
 - Jangan mengubah file proyek payroll/HR/packprod/finance-CPR. Perubahan di sisi CPR (PRD F6.2/F6.3)
   dibuat sebagai task terpisah dan dikoordinasikan dengan pemilik CPR.
-- Nomor migrasi finance dipakai bersama tim lain: ambil nomor berikutnya tepat sebelum merge, dan cek bentrok
-  dengan `main` saat rebase/merge.
+- Migrasi baru: nama timestamp UTC lewat `make migrate-create NAME=...` (`goapps-backend/docs/migrations.md`).
+  Lint R8 menolak migrasi yang lebih tua dari migrasi terbaru di `main`, jadi saat rebase ganti timestamp
+  pasangan yang belum di-merge.
 
 ## 6. Review
 Task bertanda `Review: wajib` direview oleh developer lain lewat PR sebelum ditutup. Fokus review: state machine, penomoran konkuren, hak akses per role, decimal, dan migrasi down.

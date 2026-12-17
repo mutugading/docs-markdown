@@ -3,99 +3,32 @@
 Hanya berisi TODO/WIP/BLOCKED. Task DONE dipindah ke ARCHIVE.md sebagai satu baris.
 Kolom **Model**: `opus` = Opus 5.5 · `sonnet` = Sonnet 5.5 · `haiku` = Haiku 5.5 (saran kalau dikerjakan dengan Claude Code).
 **Ref** = bagian PRD/LEGACY/DECISIONS yang wajib dibaca (hanya itu). `PRD§F2` = `### F2.` di PRD.md.
-**Dep** = task yang harus DONE dulu. **Repo** = repo yang disentuh (branch `feat/tqm`).
+**Dep** = task yang harus DONE dulu. **Repo** = repo yang disentuh (branch per fase, CONTEXT §5).
 Status: `TODO` · `WIP` · `BLOCKED(alasan)`. **Review**: `wajib` / `opsional` (CONTEXT §6).
-Fase 2–4 ada di BACKLOG.md dan dipecah jadi task saat gerbang fase sebelumnya lolos.
+Fase 3–4 ada di BACKLOG.md dan dipecah jadi task saat gerbang fase sebelumnya lolos.
 
-## Fase 0 — Fondasi
+## Fase 1 — sisa gerbang G1 (kode sudah merged 2026-12-14)
 
-### Q000 Kickoff: branch
-Status: WIP(branch `feat/tqm` sudah dibuat lokal di backend/frontend/proto dari `main` 2026-11-19, belum di-push) · Model: haiku · Repo: — · Dep: — · Review: opsional
-Ref: DECISIONS (semua), CONTEXT§5
-- TQ-01..TQ-07 sudah ACCEPTED dan akun Oracle sudah ditetapkan (MGTDAT, TQ-07) pada 2026-11-19.
-- Buat branch `feat/tqm` dari `main` di repo backend, frontend, dan proto, lalu push.
-DoD: branch ada di GitHub, ACCEPTANCE 0.1 terisi.
+### Q011 Pemetaan lookup final dari CSV usulan
+Status: BLOCKED(menunggu TQM mengisi kolom `approved` di `tqm-lookup-proposal-2026-11-20.csv`) · Model: sonnet · Repo: backend · Dep: — · Review: opsional
+Ref: TQ-07, LEGACY L6
+- CLI `import-tqm-sample-master` sudah merged. Sisa: jalankan impor ke DB target, catat jumlah = Oracle, lalu muat
+  pemetaan lookup yang disetujui TQM.
+DoD: ACCEPTANCE 1.1 terisi.
 
-### Q001 Modul `tqmsample` di finance + tabel counter
-Status: WIP(kode selesai di `feat/tqm` lokal, menunggu review PR) · Model: sonnet · Repo: backend · Dep: Q000, Q002 · Review: wajib
-Ref: TQ-01, TQ-03, CONTEXT§3–4; contoh modul shade di finance (domain, postgres repo, grpc handler, server.go)
-- Kerangka paket `internal/{domain,application,infrastructure/postgres,delivery/grpc}/tqmsample*`, handler
-  terdaftar di `server.go` + health status, cek permission `finance.tqmsample.*`.
-- Migrasi finance pertama TQM: `tqm_sample_doc_counter` (TQ-03).
-DoD: finance jalan dengan service TQM terdaftar (health OK), migrasi up/down/up OK, lint + test finance hijau.
+### Q016 Demo fase 1 ke TQM
+Status: TODO · Model: — · Repo: — · Dep: — · Review: —
+Ref: USER-GUIDE.md
+- Demo alur DRAFT → SUBMITTED → APPROVED/REJECTED → REVISE dengan user REQUESTER, OFFICER, APPROVER.
+DoD: ACCEPTANCE 1.5 terisi (diverifikasi bersama TQM).
 
-### Q002 Proto `finance/v1/tqm_sample_*` dasar + generate
-Status: WIP(kode selesai di `feat/tqm` lokal, menunggu review PR) · Model: opus · Repo: proto (+ hasil gen di backend/frontend) · Dep: Q000 · Review: wajib
-Ref: TQ-01, TQ-02, PRD§4, §F1–F2; `goapps-shared-proto/CLAUDE.md` §6–§12, §17
-- `finance/v1/tqm_sample_master.proto` (lookup generik, color master, base color, supplier),
-  `finance/v1/tqm_sample_request.proto` (DevelopmentRequest + enum type/status, CRUD, list/filter, aksi
-  Submit/Approve/Reject/Revise/Cancel/Duplicate, history). Hanya kontrak; fase 2–3 menambah file sendiri.
-- `finance` sudah ada di input `buf.gen*.yaml`. Jalankan `make lint`, `make breaking`, `make gen-all`.
-DoD: lint/breaking hijau, kode gen ada di backend dan frontend.
+## Fase 2 — Lab trial, pengiriman, cetak
+Plan: `plans/2026-12-15-fase-2-lab-shipment.md` (keputusan plan 1–10 bisa dibalik sebelum eksekusi).
+Branch `feat/tqm-sample-lab` dari `main`. Urutan: Q026 → Q020 → Q021 → Q022 → Q027 → Q024 → Q023.
 
-### Q004 Master customer di finance + sync Oracle `OM_CUSTOMER`
-Status: WIP(kode selesai di `feat/tqm` lokal, menunggu review PR) · Model: sonnet · Repo: proto + backend (finance, iam) · Dep: Q000 · Review: wajib
-Ref: TQ-05; contoh `ppc/v1/customer.proto`, `ppc/internal/{domain,application,infrastructure/oracle}/customer*`,
-`ppc/migrations/postgres/000036_create_customer.up.sql`, sync shade finance (`infrastructure/oracle/shade_repository.go`)
-- Tabel customer di finance (bukan berprefix tqm: dipakai bersama, kelak juga oleh CPR), sync dari Oracle
-  read-only, baris MANUAL tidak ditimpa sync, deactivate tanpa hard delete. Proto `finance/v1/customer.proto`
-  (List/Get/Create/Update/Deactivate/Sync). Permission `finance.master.customer.*` + menu di bawah Master Finance.
-- Tidak menyentuh ppc dan tidak memanggil ppc.
-DoD: sync ke DB lokal, jumlah baris = Oracle (aktif), test sync tidak menimpa MANUAL, migrasi up/down/up.
-
-## Fase 1 — Master data & Development Request
-
-### Q010 Master data: schema + backend CRUD + import/export Excel
-Status: TODO · Model: sonnet · Repo: backend · Dep: Q001, Q002 · Review: opsional
-Ref: PRD§F1, LEGACY L2 (TQMCDM05), TQ-02, TQ-07
-- Lookup generik `tqm_sample_lookup(category, code, name, sort, is_active)`: sample form, polymer, luster, cross
-  section, fastness, end use, matching, light source, subject kirim, FB status, commercial status, kurir, alasan kirim.
-- Color master `tqm_sample_color`: ID warna otomatis = base color + urut 3 digit (base 1 → 1001, 1002 …), sesuai
-  aturan legacy.
-- Supplier/lab `tqm_sample_supplier` (MGT Masterbatch + eksternal). Pola CRUD + Export/Import/Template standar goapps.
-- Kode base color teks bebas (K10). Mata uang (K10): lookup category `CURRENCY` (code = `CURR_CODE`, simpan
-  `CURR_DECIMAL`), diimpor Q011 dari `MGTDAT.FM_CURRENCY`; `currency_code` advice divalidasi ke lookup ini, kosong = USD.
-DoD: unit test aturan ID warna, integration test repo, endpoint dicoba lewat gateway.
-
-### Q011 CLI `import-tqm-sample-master` dari Oracle + CSV usulan lookup
-Status: TODO · Model: sonnet · Repo: backend · Dep: Q010 · Review: opsional
-Ref: TQ-07, LEGACY L1, L6; contoh `services/finance/cmd/sync-mb-active`
-- Impor color master (±4.346), base color, supplier, dan lookup kecil. Idempoten (upsert by code).
-- Hasilkan CSV teks bebas legacy (`CDM_MGT_TYPE`, `CDMM_SUBJECT`, `CDMS_SUPPLIER`, dll.) + jumlah pemakaiannya
-  + usulan code lookup, lalu serahkan ke user/TQM untuk direview.
-DoD: run ke DB lokal, jumlah baris = Oracle, CSV diserahkan. Pemetaan final dimuat setelah disetujui TQM.
-
-### Q012 Domain Development Request: state machine + penomoran
-Status: TODO · Model: opus · Repo: backend · Dep: Q001, Q002, Q004 · Review: wajib
-Ref: PRD§4, §F2, K1/K5/K6/K7, TQ-02, TQ-03, TQ-05
-- Schema TQ-02 untuk bagian fase 1 (`tqm_sample_request`, `_request_color`, `_request_advice`, `_advice_item` +
-  properti teknis, `_request_history`, `_attachment`). Customer dari master customer finance (Q004) atau prospek
-  teks; shade teks + `shade_id` opsional.
-- State machine sebagai fungsi domain murni beserta tabel transisi + role yang boleh. Submit memberi nomor
-  (TQ-03) dalam transaksi yang sama. Revise → snapshot + revision+1. Duplicate. Cancel.
-- `parent_id` (redevelopment) dan `source_request_id` (K1) beserta validasinya: source harus COLOR, dan
-  SAMPLE tidak bisa menjadi source.
-DoD: unit test semua transisi (boleh/tidak per role), test konkuren penomoran (N goroutine → N nomor unik
-berurutan), migrasi up/down/up.
-
-### Q013 Approval Head of TQM
-Status: TODO · Model: sonnet · Repo: backend · Dep: Q012, Q003 · Review: wajib
-Ref: TQ-04, K6, PRD§F2.4
-- Approve/Reject (dengan alasan) hanya dengan permission `finance.tqmsample.request.approve` (role
-  `TQM_SAMPLE_APPROVER`). Tercatat di history + audit log. Notifikasi ke requester lewat IAM notification client
-  finance (`iamclient/notification_client.go`).
-DoD: test approve/reject/revise ulang, user non-approver ditolak (PermissionDenied).
-
-### Q014 Frontend master data (TQM + customer finance)
-Status: TODO · Model: sonnet · Repo: frontend · Dep: Q010, Q003, Q004 · Review: opsional
-Ref: PRD§F1; pola halaman master shade di frontend
-DoD: CRUD + import/export jalan di stack dev, lint/typecheck hijau.
-
-### Q015 Frontend Development Request (daftar, form COLOR/SAMPLE, detail + timeline)
-Status: TODO · Model: sonnet · Repo: frontend · Dep: Q012, Q013, Q014 · Review: wajib
-Ref: PRD§4, §F2, LEGACY L2 (field TQMCDM04), L3 (field TQMRND02), TQ-05
-- Daftar dengan filter (tipe, status, customer, tanggal). Form COLOR dengan spek customer vs MGT berdampingan.
-  Form SAMPLE: header + item + properti teknis. Detail menampilkan timeline status, aksi sesuai role,
-  tombol "Buat SAMPLE dari COLOR" (K1; aktif penuh setelah lab trial di fase 2), pemilih customer dari master
-  finance (+ prospek), dan input shade (pilih dari master atau ketik bebas).
-DoD: alur DRAFT → SUBMITTED → APPROVED/REJECTED → REVISE dicoba di browser dengan 3 role, lint/typecheck hijau.
+### Q023 Cetak dokumen (print-to-PDF)
+Status: KODE SELESAI, menunggu persetujuan TQM (G2.2) · Model: sonnet · Repo: frontend · Dep: Q024 · Review: selesai
+Commit frontend `b652599` (4 halaman print + tombol Cetak), `27b6704` (fix CSS print kosong), `5000feb` (minor: tanggal, pemisah ribuan uang, judul PDF per dokumen, tes label), `4170f0a` (A4 lewat named page di body), `7e4ed9c` (tanggal surat trial id-ID, loading.tsx rute print). Rute `/tqm/sample/print/{request,lab-trial,advice,label}/<request_id>` (lab-trial `?trial=<id>`, default trial terakhir). Cek Chrome: 4 halaman tampil benar; PDF headless = A4, hanya isi dokumen, 200 baris → 5 halaman tanpa baris hilang.
+Ref: PRD§F4.3, LEGACY L2 (CDM001–009), L3 (TQMRND01/02); plan Task 7
+- Minta contoh cetakan legacy ke TQM sekarang; layout final setelah disetujui.
+DoD: 4 dokumen tercetak rapi di A4, ACCEPTANCE 2.2 setelah TQM setuju.
