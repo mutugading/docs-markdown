@@ -21,13 +21,26 @@ IAM menambahkan role-nya.
 |---|---|---|
 | `TQM_SAMPLE_REQUESTER` (marketing) | buat, edit, submit, revise, cancel, dan duplicate **permintaan milik sendiri**. Buat SAMPLE dari COLOR. Lihat lab trial dan pengiriman. Unggah lampiran | Master, Permintaan, Lab Trial, Pengiriman |
 | `TQM_SAMPLE_OFFICER` (TQM/TWT/TFO) | semua hak requester untuk **semua** permintaan. Kirim ke lab, kerjakan trial (internal maupun eksternal), siapkan pengiriman, despatch | Master, Permintaan, Lab Trial, Pengiriman |
-| `TQM_SAMPLE_APPROVER` (Head of TQM) | approve atau reject permintaan berstatus SUBMITTED, kecuali permintaannya sendiri. Lihat lab trial dan pengiriman. Unggah lampiran | Permintaan, Lab Trial, Pengiriman |
+| `TQM_SAMPLE_APPROVER` (Head of TQM) | approve atau reject permintaan berstatus SUBMITTED, kecuali permintaannya sendiri. Lihat lab trial, pengiriman, dan master. Unggah lampiran | Master, Permintaan, Lab Trial, Pengiriman |
 | `TQM_SAMPLE_LAB` (Masterbatch) | terima trial, isi hasil per varian, selesaikan trial. **Hanya trial ke supplier internal** (MB). Unggah lampiran | Master, Permintaan, Lab Trial |
 | `TQM_SAMPLE_DESPATCH` | despatch pengiriman yang sudah siap kirim | Master, Permintaan, Pengiriman |
 | `TQM_SAMPLE_ADMIN` | kelola master data (lookup, base color, color, supplier) | Master |
 
 Semua role yang punya akses ke menu Permintaan bisa **melihat** semua permintaan. Hanya pemilik atau officer
 yang bisa mengubahnya.
+
+### Menemukan pekerjaan Anda
+
+Notifikasi hanya dikirim ke **pemilik permintaan** (bagian 2). Role lain tidak diberi tahu saat ada pekerjaan
+baru, jadi buka daftar berikut secara rutin:
+
+| Role | Pekerjaan yang menunggu | Buka |
+|---|---|---|
+| Approver | permintaan yang perlu di-approve atau di-reject | **Permintaan**, filter Status = *Submitted* |
+| Officer | permintaan yang siap dikirim ke lab | **Permintaan**, filter Status = *Approved* (COLOR) |
+| Officer | hasil lab yang siap dikirim | **Permintaan**, filter Status = *Result* (COLOR) atau *Approved* (SAMPLE) |
+| LAB (MB) | trial yang perlu diterima atau dikerjakan | **Lab Trial**, filter status *Dikirim* atau *Diterima* |
+| Despatch | pengiriman yang siap di-despatch | **Pengiriman** (default menampilkan *Siap kirim*) |
 
 ## 2. Alur status
 
@@ -47,19 +60,22 @@ DRAFT ──Submit──▶ SUBMITTED ──Approve──▶ APPROVED
 Cancel: dari DRAFT, SUBMITTED, APPROVED, REJECTED, LAB TRIAL, RESULT, atau READY TO SEND ──▶ CANCELLED (final)
 ```
 
+Filter Status di daftar juga menampilkan *Feedback* dan *Closed*. Keduanya untuk fase berikutnya (lihat
+[Belum tersedia](#belum-tersedia)) dan saat ini belum dipakai.
+
 | Aksi | Dari status | Siapa | Catatan |
 |---|---|---|---|
 | **Edit** | DRAFT | pemilik (requester) atau officer | hanya draft yang bisa diubah |
 | **Submit** | DRAFT | pemilik atau officer | nomor dokumen dibuat sistem saat submit pertama |
 | **Approve** | SUBMITTED | approver (bukan pemilik) | catatan opsional |
 | **Reject** | SUBMITTED | approver (bukan pemilik) | **alasan wajib** |
-| **Revise** | SUBMITTED, APPROVED, REJECTED | pemilik atau officer | kembali ke DRAFT dengan revisi +1. Versi sebelumnya disimpan di riwayat. Nomor tetap sama. **Tidak tersedia lagi setelah permintaan dikirim ke lab** |
+| **Revise** | SUBMITTED, APPROVED, REJECTED | pemilik atau officer | kembali ke DRAFT dengan revisi +1. Nomor tetap sama. History mencatat revisinya, dan sistem menyimpan isi versi sebelumnya, tetapi isi itu belum bisa dibuka dari layar. **Tidak tersedia lagi setelah permintaan dikirim ke lab** |
 | **Kirim ke lab** | APPROVED, RESULT (hanya COLOR) | officer | bagian 5 |
 | **Terima trial**, **Simpan hasil**, **Selesaikan trial** | LAB TRIAL | LAB (trial internal) atau officer | bagian 5 |
 | **Siapkan pengiriman** | COLOR: RESULT. SAMPLE: APPROVED | officer | bagian 6 |
 | **Despatch** | READY TO SEND | despatch atau officer | bagian 6 |
 | **Cancel request** | semua status sebelum DESPATCHED, kecuali CANCELLED | pemilik atau officer | **alasan wajib**. Tidak bisa dibatalkan. Nomor yang sudah terbit tidak dipakai ulang. Trial yang masih terbuka ikut dibatalkan |
-| **Duplicate** | status apa pun | requester atau officer | membuat DRAFT baru (belum bernomor) berisi salinan data |
+| **Duplicate** | status apa pun | requester atau officer | membuat DRAFT baru (belum bernomor) berisi salinan data, milik Anda. Halaman tetap di permintaan asal; cari salinannya di daftar sebagai `Draft #<id>` (paling atas, urutan terbaru) |
 
 Pemilik permintaan mendapat notifikasi di GoApps saat permintaannya di-approve atau di-reject, saat hasil lab
 selesai (*Lab result ready*), dan saat sampel di-despatch (*Sample despatched*). Notifikasi membuka halaman
@@ -93,6 +109,10 @@ Nomor dibuat sistem, tidak bisa diketik atau diubah:
 4. Isi form sesuai tipe (bagian 4a/4b), lalu klik **Save draft**.
 5. Periksa di halaman detail, lalu klik **Submit** untuk mengirim ke Head of TQM.
 
+Pilihan dropdown (Sample form, Polymer, Luster, Send reason, dll.) dan daftar shade berasal dari master data
+(bagian 10). Kalau sebuah dropdown hanya berisi `-` atau shade tidak ditemukan, berarti master-nya belum diisi.
+Minta admin TQM mengisinya, atau ketik shade secara manual (bagian 4a).
+
 ### 4a. COLOR request
 
 - **Product**, **Sample form** (pilihan dari lookup), **Priority** (teks bebas).
@@ -118,10 +138,12 @@ Nomor dibuat sistem, tidak bisa diketik atau diubah:
 
 Berlaku untuk semua kolom angka (biaya, harga, qty, berat, POY, tarif):
 
-- Maksimal 12 digit di depan koma dan 6 angka di belakang koma.
+- Maksimal 12 digit di depan koma dan 6 angka di belakang koma. Digit berlebih **dibuang tanpa peringatan**
+  (mengetik `12345678901234.1234567` menjadi `123456789012.123456`), jadi periksa lagi angka yang panjang.
 - **Pakai titik sebagai pemisah desimal.** Tombol koma diabaikan, jadi mengetik `1,5` menghasilkan `15`.
   Periksa angka di kolom sebelum menyimpan.
-- Angka yang berakhir dengan titik (`1.`) ditandai merah dan form tidak bisa disimpan sampai diperbaiki.
+- Angka yang berakhir dengan titik (`1.`) ditandai merah dan form tidak bisa disimpan sampai diperbaiki. Pesan
+  penjelasannya baru muncul setelah Anda klik **Save draft**.
 
 ### 4d. SAMPLE dari COLOR
 
@@ -133,7 +155,11 @@ Ada dua cara:
   langsung membuat DRAFT SAMPLE dengan customer dari COLOR, serta produk dan shade varian di item pertama.
   Lengkapi draft itu lalu submit seperti biasa. Setiap klik membuat draft baru.
 
-Tautan ke COLOR asal tercatat di riwayat SAMPLE (`from color request <id>`).
+Requester mana pun (tidak harus pemilik COLOR) atau officer boleh membuat SAMPLE dari COLOR atau varian
+milik orang lain. SAMPLE baru menjadi milik orang yang membuatnya.
+
+Tautan ke COLOR asal tercatat di History SAMPLE sebagai `from color request <id>`. `<id>` adalah ID internal
+permintaan COLOR (angka di URL `/tqm/sample/requests/<id>`), bukan nomor `MGT-PD-...`.
 
 ## 5. Lab trial (khusus COLOR)
 
@@ -162,7 +188,8 @@ supplier **eksternal** hanya dikerjakan officer. User MB hanya melihat trial int
 4. Klik **Simpan hasil**. Hasil bisa disimpan berkali-kali selama trial belum selesai.
 5. Klik **Selesaikan trial**, isi catatan (opsional), lalu konfirmasi. Tombol ini baru aktif kalau ada minimal
    satu varian, setiap varian sudah punya Hasil, dan semua perubahan sudah disimpan. Nomor terima terbit,
-   trial menjadi *Done*, permintaan pindah ke RESULT, dan pemilik permintaan mendapat notifikasi.
+   trial menjadi *Done*, permintaan pindah ke RESULT, dan pemilik permintaan mendapat notifikasi. Catatan yang
+   Anda isi tampil di kartu trial sebagai *Catatan selesai trial*.
 
 **Trial ulang:** kalau belum ada varian yang cocok, officer klik **Kirim ke lab** lagi dari status RESULT.
 Trial baru dimulai dengan tabel varian kosong. Trial lama tetap tersimpan sebagai *Done*.
@@ -176,7 +203,8 @@ Dari varian **OK**, requester atau officer bisa langsung membuat SAMPLE (bagian 
 - COLOR bisa dikirim setelah status RESULT. SAMPLE bisa dikirim setelah APPROVED.
 - Di bagian **Pengiriman** pada halaman detail, klik **Siapkan pengiriman**, lalu isi:
   - **Penerima** otomatis diisi pemilik permintaan (marketing).
-  - **Subject** (*Kirim Shade Card* / *Kirim Sample*, opsional) dan Catatan.
+  - **Subject** (*Kirim Shade Card* / *Kirim Sample*, opsional) dan Catatan. Catatan tampil di bagian
+    Pengiriman.
   - **Item dikirim**: untuk COLOR, varian OK dari trial terakhir. Untuk SAMPLE, item advice. Semua tercentang
     secara default, dan minimal satu harus dipilih.
 - Klik **Buat pengiriman**. Permintaan pindah ke READY TO SEND. Untuk COLOR, nomor pengiriman terbit.
@@ -229,9 +257,13 @@ Tata letak masih bisa berubah setelah dibandingkan dengan cetakan Oracle lama ol
 ## 9. Daftar dan detail permintaan
 
 - **Filter**: pencarian (nomor, customer, produk), Type, Status, rentang tanggal dibuat. Kolom bisa diurutkan.
+  Pencarian produk hanya mencari *Product* permintaan COLOR, belum nama produk di item SAMPLE. Untuk SAMPLE,
+  cari dengan nomor `SMA-...` atau customer.
 - **Halaman detail** menampilkan isi permintaan, tombol aksi yang boleh Anda jalankan, bagian Lab trial
   (COLOR), Pengiriman, Lampiran, dan panel **History**. History mencatat siapa melakukan aksi apa dan kapan,
-  beserta catatan, alasan, atau nomor dokumen yang terbit (trial, terima, pengiriman, kurir).
+  beserta catatan approve, alasan reject/cancel, atau nomor dokumen yang terbit (trial, terima, pengiriman,
+  kurir). Catatan selesai trial dan catatan pengiriman tidak masuk History, tetapi tampil di bagian Lab trial
+  dan Pengiriman.
 - Kalau permintaan sudah diubah orang lain saat Anda menekan tombol (mis. sudah di-approve), aksi Anda
   ditolak dan halaman memuat ulang status terbaru. Periksa lagi sebelum mengulang.
 - Saat Submit dan Duplicate, sistem memeriksa ulang data terhadap master yang berlaku. Kalau customer,
